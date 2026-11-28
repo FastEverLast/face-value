@@ -8,6 +8,8 @@
 [ext_resource type="Script" uid="uid://p5kk6u0iw3db" path="res://scenes/ui/labels/memory_label.gd" id="3_oox4p"]
 [ext_resource type="PackedScene" uid="uid://bo3nft3cn3asn" path="res://scenes/ui/charwheel/charwheel.tscn" id="4_k2uud"]
 [ext_resource type="TileSet" uid="uid://ce75ixjc04rts" path="res://tilesets/Set-Main.tres" id="5_3aqo6"]
+[ext_resource type="FontFile" uid="uid://c6ou6hvi7o73f" path="res://assets/font/comic-8.ttf" id="7_fal5o"]
+[ext_resource type="Script" uid="uid://ckakpg06xlfom" path="res://scenes/ui/labels/flash_label.gd" id="7_u6ue0"]
 
 [node name="BaseLevel" type="Node2D" unique_id=1515612743]
 y_sort_enabled = true
@@ -40,6 +42,19 @@ position = Vector2(320, 180)
 metadata/_tc_offline_added = true
 
 [node name="TextBox" parent="UI" unique_id=489984459 instance=ExtResource("2_earhg")]
+
+[node name="FlashLabel" type="Label" parent="UI" unique_id=1965298060]
+custom_minimum_size = Vector2(280, 0)
+offset_left = 14.0
+offset_top = 40.0
+offset_right = 294.0
+offset_bottom = 100.0
+theme_override_colors/font_color = Color(0.8117647, 0.7764706, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("7_fal5o")
+autowrap_mode = 3
+script = ExtResource("7_u6ue0")
 
 [node name="Floor" type="TileMapLayer" parent="." unique_id=512615916]
 z_index = -4

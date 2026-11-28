@@ -1,22 +1,117 @@
 [gd_scene format=3 uid="uid://dfm474pl4bhp7"]
 
 [ext_resource type="Script" uid="uid://bv766158h07dj" path="res://scenes/resources/level/wash_zone/wash_zone.gd" id="1_qih8w"]
+[ext_resource type="Texture2D" uid="uid://4kt2x00lxvy7" path="res://assets/sprites/wash_grill/emancipation_grill_activated.png" id="2_isxc2"]
+[ext_resource type="Texture2D" uid="uid://4v863d0qrhah" path="res://assets/sprites/wash_grill/emancipation_grill.png" id="2_pin4p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x78bc"]
+atlas = ExtResource("2_isxc2")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i7jw6"]
+atlas = ExtResource("2_isxc2")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1w5rg"]
+atlas = ExtResource("2_isxc2")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jwja7"]
+atlas = ExtResource("2_isxc2")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ywgrs"]
+atlas = ExtResource("2_isxc2")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jghd2"]
+atlas = ExtResource("2_isxc2")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_isxc2"]
+atlas = ExtResource("2_pin4p")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x031j"]
+atlas = ExtResource("2_pin4p")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1t1cs"]
+atlas = ExtResource("2_pin4p")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fd1od"]
+atlas = ExtResource("2_pin4p")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ehuh"]
+atlas = ExtResource("2_pin4p")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8bvx0"]
+atlas = ExtResource("2_pin4p")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_alj2j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x78bc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i7jw6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1w5rg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jwja7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ywgrs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jghd2")
+}],
+"loop": 1,
+"name": &"activated",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_isxc2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x031j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1t1cs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fd1od")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ehuh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8bvx0")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 14.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eu66n"]
-size = Vector2(48, 16)
+size = Vector2(16, 16)
 
 [node name="WashZone" type="Area2D" unique_id=384680208]
 collision_layer = 0
 script = ExtResource("1_qih8w")
 
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1938800474 groups=["wash_grill"]]
+sprite_frames = SubResource("SpriteFrames_alj2j")
+autoplay = "default"
+frame_progress = 0.2451873
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1761948688]
 shape = SubResource("RectangleShape2D_eu66n")
-
-[node name="Tint" type="ColorRect" parent="." unique_id=652321068]
-z_index = -2
-offset_left = -24.0
-offset_top = -8.0
-offset_right = 24.0
-offset_bottom = 8.0
-mouse_filter = 2
-color = Color(0, 0.3764706, 1, 1)

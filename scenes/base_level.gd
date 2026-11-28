@@ -4,6 +4,6 @@ extends Node2D
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	$UI.visible = true
+	Lore.start_level(get_tree().current_scene.scene_file_path)	# Remembers where the story is, so dying replays the same lines
 	$UI.visible = true
 	GameState.start_level(free_retries)

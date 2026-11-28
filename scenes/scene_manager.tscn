@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bsth2w68nfm8o"]
 
 [ext_resource type="Script" uid="uid://by8qwvcko06qb" path="res://scenes/scene_manager.gd" id="1_we8k5"]
+[ext_resource type="FontFile" uid="uid://c6ou6hvi7o73f" path="res://assets/font/comic-8.ttf" id="2_65mdo"]
 
 [node name="SceneManager" type="Node" unique_id=1974011946]
 process_mode = 3
@@ -24,3 +25,41 @@ mouse_filter = 2
 color = Color(0.15127608, 0.15127608, 0.15127608, 1)
 metadata/_tc_offline_added = true
 metadata/_tc_uuid = "3936869498543301571"
+
+[node name="LevelChangeText" type="Label" parent="CanvasLayer" unique_id=1186900639]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(520, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 60.0
+offset_top = 140.0
+offset_right = 60.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.9098039, 0.89411765, 1, 1)
+theme_override_fonts/font = ExtResource("2_65mdo")
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="LevelChangeHeader" type="Label" parent="CanvasLayer" unique_id=763165275]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(520, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 60.0
+offset_top = 100.0
+offset_right = 60.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.5411765, 0.5411765, 0.6, 1)
+theme_override_fonts/font = ExtResource("2_65mdo")
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

@@ -22,6 +22,7 @@ Settings="*res://scenes/settings.gd"
 GameState="*res://scenes/game_state.gd"
 SceneManager="*res://scenes/scene_manager.tscn"
 ConversationHelper="*uid://7a82y05tyroc"
+Lore="*uid://cl1hn1uvqh0x7"
 
 [display]
 

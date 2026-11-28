@@ -63,7 +63,7 @@ func _on_body_entered(body):
 	if locked:
 		return
 	GameState.prepare_next_level()
-	SceneManager.change_level(next_level)
+	SceneManager.change_level(next_level, true)
 	_used = false
 
 

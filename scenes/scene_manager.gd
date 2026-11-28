@@ -2,6 +2,8 @@ extends Node
 
 @onready var fade: ColorRect = $CanvasLayer/ColorRect
 @onready var fade_color_normal := fade.color	# Remembers the normal fade color
+@onready var level_change_header: Label = $CanvasLayer/LevelChangeHeader
+@onready var level_change_text: Label = $CanvasLayer/LevelChangeText
 
 var busy := false
 var catching := false
@@ -14,7 +16,7 @@ func _on_memory_empty():
 		return
 	change_level("res://scenes/levels/tutorial_level.tscn")
 
-func change_level(path: String) -> void:
+func change_level(path: String, show_level_lines := false) -> void:
 	if busy:
 		return
 	else:
@@ -23,7 +25,12 @@ func change_level(path: String) -> void:
 	var tween := create_tween()
 	tween.tween_property(fade, "modulate:a", 1.0, 0.4)
 	await tween.finished
-
+	
+	if _show_level_lines:
+		fade.color = Color.BLACK
+		get_tree().paused = true
+		await _show_level_lines()
+	
 	get_tree().change_scene_to_file(path)
 	get_tree().paused = false
 
@@ -32,6 +39,21 @@ func change_level(path: String) -> void:
 	await tween.finished
 	fade.color = fade_color_normal
 	busy = false
+
+func _show_level_lines() -> void:
+	var entry : Array = Lore.next_level_line()	# [header, line]
+	level_change_header.text = entry[0]
+	level_change_text.text = entry[1]
+	level_change_text.visible_ratio = 0.0
+	
+	var tween := create_tween()
+	tween.tween_property(level_change_header, "modulate:a", 0.7, 0.6)	# The entry number fades in, dim
+	tween.tween_property(level_change_text, "modulate:a", 1.0, 0.1)
+	tween.tween_property(level_change_text, "visible_ratio", 1.0, 0.045 * entry[1].length())	# The line types itself out
+	tween.tween_interval(1.8)	# Holds so it can be read
+	tween.tween_property(level_change_text, "modulate:a", 0.0, 0.8)
+	tween.parallel().tween_property(level_change_header, "modulate:a", 0.0, 0.8)
+	await tween.finished
 
 func restart_level():
 	GameState.reset() # agreed fix: reset memory and form on restart

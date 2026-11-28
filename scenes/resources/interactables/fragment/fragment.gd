@@ -20,6 +20,7 @@ func _on_body_entered(_body: Node2D) -> void:
 		return
 	_taken = true
 	GameState.change_memory(amount)
+	Lore.flash_fragments()
 	pickup.play()
 	var tween := create_tween().set_parallel() # Lets the tweens run simultaniously
 	tween.tween_property(self, "scale", scale * 1.8, 0.25)

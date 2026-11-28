@@ -41,7 +41,7 @@ maximise_distance = true
 patrol_offsets_high = Array[Vector2]([Vector2(183, 144), Vector2(87, 144)])
 
 [node name="Guard2" parent="Guards" index="1" unique_id=1408398487 instance=ExtResource("4_61odd")]
-position = Vector2(35, 92)
+position = Vector2(35, 100)
 patrol_offsets = Array[Vector2]([Vector2(46, 0)])
 patrol_speed = 28.5
 maximise_distance = true
@@ -56,6 +56,7 @@ position = Vector2(90, 143)
 speakers = [NodePath("../Guards/Guard2"), NodePath("../Guards/Guard"), NodePath("../Guards/Guard"), NodePath("../Guards/Guard2"), NodePath("../Guards/Guard2"), NodePath("../Guards/Guard")]
 audiences = [NodePath("../Guards/Guard"), NodePath("../Player"), NodePath("../Player"), NodePath("../Player"), NodePath("../Player"), NodePath("../Player")]
 lines = Array[String](["Hey, you comin' to the...", "...", "'Sup new guy!", "Are YOU coming to the poker night?", "You are? Great! More money for me!", "Ignore him. See you then!"])
+walk_direction = Vector2(0, -2)
 guard = true
 
 [node name="Gate" parent="." index="8" unique_id=488032558 instance=ExtResource("6_jcy27")]
@@ -72,6 +73,12 @@ position = Vector2(273, -96)
 [node name="ExitLevel" parent="ExitLevels" index="0" unique_id=1225360685 instance=ExtResource("9_bmrm0")]
 position = Vector2(648, 96)
 next_level = "uid://b8k6bvvxrw22k"
+direction_in = null
+locked = null
+min_memory = null
+spaces_between = null
+extra = null
+extra_died = null
 
 [node name="VentDouble" parent="." index="12" unique_id=458495889 instance=ExtResource("10_77k6j")]
 position = Vector2(160, -8)

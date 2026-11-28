@@ -42,6 +42,7 @@ func reset():
 	entrances_used.clear()
 	seen_conversations.clear()
 	used_pans.clear()
+	Lore.reset()
 	memory = 5
 	reset_level_state()
 	

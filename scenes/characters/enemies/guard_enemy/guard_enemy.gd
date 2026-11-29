@@ -192,32 +192,33 @@ func _patrol(sees) -> void:
 
 func _suspicious(delta, sees):	# Delta is the number of seconds since the last frame, a very small number
 	if _resetting == false:
-		if sees:
-			var time := sus_time
-			if distance_sus:
-				var distance := global_position.distance_to(_player.global_position)
-				if distance > 65:
-					time = sus_time * 0.67
-				elif distance > 40:
-					time = sus_time * 0.82
-			_suspicion += delta / time	# Adds this very small number to the sus time, every second
-			_last_seen = _player.global_position	# REMEMBERS the last place he saw you at
-			vision.rotation = (global_position.direction_to(_player.global_position)).angle()	# Rotate the red vision area to face that last seen position.
+		if start_patrol:
+			if sees:
+				var time := sus_time
+				if distance_sus:
+					var distance := global_position.distance_to(_player.global_position)
+					if distance > 65:
+						time = sus_time * 0.67
+					elif distance > 40:
+						time = sus_time * 0.82
+				_suspicion += delta / time	# Adds this very small number to the sus time, every second
+				_last_seen = _player.global_position	# REMEMBERS the last place he saw you at
+				vision.rotation = (global_position.direction_to(_player.global_position)).angle()	# Rotate the red vision area to face that last seen position.
+				
+				if global_position.distance_to(_player.global_position) > 20:
+					_move_toward(_player.global_position, creep_speed)
+			else:
+				_suspicion -= delta		# The meter drains in seconds
+				if global_position.distance_to(_last_seen) > 4.0:
+					_move_toward(_last_seen, creep_speed)
 			
-			if global_position.distance_to(_player.global_position) > 20:
-				_move_toward(_player.global_position, creep_speed)
-		else:
-			_suspicion -= delta		# The meter drains in seconds
-			if global_position.distance_to(_last_seen) > 4.0:
-				_move_toward(_last_seen, creep_speed)
-		
-		beam_material.set_shader_parameter("beam_color", SUS_COLOR.lerp(ALERT_COLOR, clampf(_suspicion, 0.0, 1.0)))
-		
-		if _suspicion >= 1.0:	# If the meter is full
-			_set_state(State.ALERT)
-		
-		if _suspicion <= 0.0: # If the meter is empty
-			_repatrol(global_position, "lost_sucpicion")
+			beam_material.set_shader_parameter("beam_color", SUS_COLOR.lerp(ALERT_COLOR, clampf(_suspicion, 0.0, 1.0)))
+			
+			if _suspicion >= 1.0:	# If the meter is full
+				_set_state(State.ALERT)
+			
+			if _suspicion <= 0.0: # If the meter is empty
+				_repatrol(global_position, "lost_sucpicion")
 
 
 func _repatrol(_position_guard, reason) -> void:	# Starts patrolling in the new position

@@ -27,26 +27,14 @@ func _on_body_entered(body):
 
 			if not GameState.entrances_used.has(get_tree().current_scene.scene_file_path) and (SceneManager.just_died == false):
 				GameState.entrances_used.append(get_tree().current_scene.scene_file_path)
-				if GameState.memory <= 2:
-					GameState.memory_at_level_start += 4
-					for i in range(1, 5):
-						var new_fragment = _fragment.instantiate()
-						new_fragment.show_lore = false
-						if direction_in == Vector2.LEFT:
-							new_fragment.position = global_position - Vector2((i*spaces_between), 0) - Vector2(extra, 0)
-						elif direction_in == Vector2.RIGHT:
-							new_fragment.position = global_position + Vector2((i*spaces_between), 0) + Vector2(extra, 0)
-						add_sibling(new_fragment)
-				else:
-					GameState.memory_at_level_start += 2
-					for i in range(1, 3):
-						var new_fragment = _fragment.instantiate()
-						new_fragment.show_lore = false
-						if direction_in == Vector2.LEFT:
-							new_fragment.position = global_position - Vector2((i*spaces_between), 0) - Vector2(extra, 0)
-						elif direction_in == Vector2.RIGHT:
-							new_fragment.position = global_position + Vector2((i*spaces_between), 0) + Vector2(extra, 0)
-						add_sibling(new_fragment)
+				for i in range(clampi(((min_memory - GameState.memory)+2), 0, 15)):
+					var new_fragment = _fragment.instantiate()
+					new_fragment.show_lore = false
+					if direction_in == Vector2.LEFT:
+						new_fragment.position = global_position - Vector2((i*spaces_between), 0) - Vector2(extra_died, 0)
+					elif direction_in == Vector2.RIGHT:
+						new_fragment.position = global_position + Vector2((i*spaces_between), 0) + Vector2(extra_died, 0)
+					add_sibling(new_fragment)
 
 			elif GameState.entrances_used.has(get_tree().current_scene.scene_file_path) and (SceneManager.just_died) and (GameState.memory <= min_memory):
 				for i in range((min_memory - GameState.memory)+1):

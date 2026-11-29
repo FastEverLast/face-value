@@ -263,29 +263,32 @@ walk_during = true
 walk_points = Array[Vector2]([Vector2(0, 0), Vector2(0, 0), Vector2(389, 236), Vector2(362, 252), Vector2(0, 0), Vector2(312, 217), Vector2(333, 148)])
 walk_direction = Vector2(0, -0.5)
 
-[node name="SpikeHelper" parent="Spikes + Helper" index="2" unique_id=1059427073 node_paths=PackedStringArray("spikes") instance=ExtResource("20_bxuut")]
+[node name="SpikeHelper" parent="Spikes + Helper" index="2" unique_id=1059427073 node_paths=PackedStringArray("spikes", "lever") instance=ExtResource("20_bxuut")]
 position = Vector2(408, 232)
 time_inbetween = 0.25
 consecutive = true
 spikes = [NodePath("../Spikes"), NodePath("../Spikes2"), NodePath("../Spikes3"), NodePath("../Spikes4"), NodePath("../Spikes5"), NodePath("../Spikes6"), NodePath("../Spikes7"), NodePath("../Spikes8"), NodePath("../Spikes9")]
 wait_between_spikes = Array[float]([0.0, 0.0, 0.3, 0.0, 0.0, 0.3, 0.0, 0.0, 0.0])
 stay_active = true
+lever = NodePath("../../Lever")
 
-[node name="SpikeHelper2" parent="Spikes + Helper" index="3" unique_id=48509576 node_paths=PackedStringArray("spikes") instance=ExtResource("20_bxuut")]
+[node name="SpikeHelper2" parent="Spikes + Helper" index="3" unique_id=48509576 node_paths=PackedStringArray("spikes", "lever") instance=ExtResource("20_bxuut")]
 position = Vector2(408, 232)
 time_inbetween = 0.25
 consecutive = true
 spikes = [NodePath("../Spikes10"), NodePath("../Spikes11"), NodePath("../Spikes12"), NodePath("../Spikes13"), NodePath("../Spikes14"), NodePath("../Spikes15"), NodePath("../Spikes16"), NodePath("../Spikes17"), NodePath("../Spikes18")]
 wait_between_spikes = Array[float]([0.0, 0.0, 0.3, 0.0, 0.0, 0.3, 0.0, 0.0, 0.0])
 stay_active = true
+lever = NodePath("../../Lever")
 
-[node name="SpikeHelper3" parent="Spikes + Helper" index="4" unique_id=1207252943 node_paths=PackedStringArray("spikes") instance=ExtResource("20_bxuut")]
+[node name="SpikeHelper3" parent="Spikes + Helper" index="4" unique_id=1207252943 node_paths=PackedStringArray("spikes", "lever") instance=ExtResource("20_bxuut")]
 position = Vector2(409, 232)
 time_inbetween = 0.25
 consecutive = true
 spikes = [NodePath("../Spikes19"), NodePath("../Spikes20"), NodePath("../Spikes21"), NodePath("../Spikes22"), NodePath("../Spikes23"), NodePath("../Spikes24"), NodePath("../Spikes25"), NodePath("../Spikes26"), NodePath("../Spikes27")]
 wait_between_spikes = Array[float]([0.0, 0.0, 0.3, 0.0, 0.0, 0.3, 0.0, 0.0, 0.0])
 stay_active = true
+lever = NodePath("../../Lever")
 
 [node name="Spikes" parent="Spikes + Helper" index="5" unique_id=177238991 instance=ExtResource("21_g04qb")]
 position = Vector2(312, 345)
@@ -377,11 +380,10 @@ position = Vector2(466, 213)
 
 [node name="SpikesChase1" type="Node" parent="." index="29" unique_id=1864533167]
 
-[node name="SpikeHelper" parent="SpikesChase1" index="0" unique_id=1400710275 node_paths=PackedStringArray("spikes") instance=ExtResource("20_bxuut")]
+[node name="SpikeHelper" parent="SpikesChase1" index="0" unique_id=1400710275 instance=ExtResource("20_bxuut")]
 position = Vector2(452, -88)
 rotation = 1.5707964
 time_inbetween = 0.1
-spikes = [NodePath("../Spikes"), NodePath("../Spikes2"), NodePath("../Spikes3"), NodePath("../Spikes4"), NodePath("../Spikes5"), NodePath("../Spikes6"), NodePath("../Spikes7")]
 anim_speed = 6.0
 
 [node name="Spikes" parent="SpikesChase1" index="1" unique_id=910193461 instance=ExtResource("21_g04qb")]
@@ -419,5 +421,11 @@ position = Vector2(600, -88)
 [connection signal="activated" from="GuardPanel" to="Gate2" method="_on_floor_button_activated"]
 [connection signal="body_exited" from="CameraPan" to="Guards/Guard" method="_on_camera_pan_body_exited"]
 [connection signal="body_exited" from="Spikes + Helper/CameraPan2" to="Guards/Guard" method="_on_camera_pan_body_exited"]
+[connection signal="activated" from="Lever" to="Spikes + Helper/SpikeHelper" method="_on_lever_activated"]
+[connection signal="activated" from="Lever" to="Spikes + Helper/SpikeHelper2" method="_on_lever_activated"]
+[connection signal="activated" from="Lever" to="Spikes + Helper/SpikeHelper3" method="_on_lever_activated"]
+[connection signal="deactivated" from="Lever" to="Spikes + Helper/SpikeHelper" method="_on_lever_deactivated"]
+[connection signal="deactivated" from="Lever" to="Spikes + Helper/SpikeHelper2" method="_on_lever_deactivated"]
+[connection signal="deactivated" from="Lever" to="Spikes + Helper/SpikeHelper3" method="_on_lever_deactivated"]
 [connection signal="tutorial_hide" from="Lever" to="ScreenPopupInteract" method="_on_lever_tutorial_hide"]
 [connection signal="tutorial_show" from="Lever" to="ScreenPopupInteract" method="_on_lever_tutorial_show"]

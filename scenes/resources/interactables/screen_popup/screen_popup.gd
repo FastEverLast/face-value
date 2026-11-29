@@ -91,10 +91,7 @@ func _on_lever_tutorial_show() -> void:
 
 func _on_lever_tutorial_hide() -> void:
 	_shifted = true									
-	await get_tree().create_timer(wait_time, false).timeout
 	screen_popup.visible = false
-
-
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

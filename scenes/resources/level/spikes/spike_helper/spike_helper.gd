@@ -6,6 +6,7 @@ extends Area2D
 @export var wait_between_spikes : Array[float]
 @export var stay_active := false
 @export var anim_speed := 1.0
+@export var lever : Area2D
 
 var _continue := true
 var _busy := 0
@@ -26,6 +27,10 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 	if not (body.is_in_group("player") or body.is_in_group("enemy")):
 		return
+	
+	run_spikes()
+	
+func run_spikes():
 	_running = true
 	
 	if stay_active and not GameState.active_spikes.has(_key()):
@@ -56,6 +61,7 @@ func _on_body_entered(body: Node2D) -> void:
 		else:
 			break
 	_running = false
+	
 
 func _spike_cycle(s) -> void:
 	_busy += 1
@@ -77,3 +83,12 @@ func _spike_cycle(s) -> void:
 		return
 	await get_tree().create_timer(time_inbetween, false).timeout
 	_busy -= 1
+
+
+func _on_lever_activated() -> void:
+	_continue = true
+	run_spikes()
+
+
+func _on_lever_deactivated() -> void:
+	_continue = false

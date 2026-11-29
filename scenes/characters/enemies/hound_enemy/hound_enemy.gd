@@ -41,6 +41,9 @@ var talking := false	# True while he is in conversation, which means that he can
 var look_target : Node2D = null
 var _chosen := -1	# Index of the vent pair the hound has committed to, -1 means none yet
 var _trail : Array[Vector2] = []	# Breadcrumbs of where the player walked, the hound follows these when he cannot see you
+var _detour : Array[Vector2] =[]
+var _detour_time := 0.0
+var _stuck_time := 0.0
 
 func _ready() -> void:
 	set_collision_mask_value(9, false)
@@ -86,10 +89,30 @@ func _move_toward(target: Vector2, speed: float) -> void:
 	if (_player != null) and ((target == _player.global_position) and (_can_see_player() == false)): # So that the enemy doesn't chase you if you are behind a wall
 		return		
 	else:
+		var goal := target
+		if not _detour.is_empty():
+			_detour_time -= get_physics_process_delta_time()
+			if _detour_time <= 0.0:
+				_detour.clear()
+			else:
+				target = _detour[0]
+				if global_position.distance_to(target) < 3.0:
+					_detour.remove_at(0)
+		
 		var dir: Vector2 = global_position.direction_to(target)		# Direction to gives an arrow of length 1 that points at the target	
 		velocity = dir * speed				# Moves the enemy in a certain direction (dir) at a certain speed (speed)
 		vision.rotation = dir.angle()		# Rotates the red vision cone towards the player, so that he can detect the player again
+		var before := global_position
 		move_and_slide()
+		
+		if global_position.distance_to(before) < speed * get_physics_process_delta_time() * 0.25 and global_position.distance_to(goal) > 6.0 and _detour.is_empty():
+			_stuck_time += get_physics_process_delta_time()
+			if _stuck_time > 0.15: # He was wedged for a moment
+				_stuck_time = 0.0
+				_detour = _find_detour(goal)
+				_detour_time = 1.2
+		else:
+			_stuck_time = 0.0
 
 				
 func _hound_sfx(delta) -> void:	
@@ -120,6 +143,7 @@ func _hound_sfx(delta) -> void:
 		
 func _set_state(new_state):		# Changes the hounds "mood"
 	_trail.clear()				# A new mood starts with no trail
+	_detour.clear()
 	_chosen = -1				# Every new mood starts with a fresh vent choice
 	_state = new_state			# Store the new mood
 	_lost_timer = 0.0			# Reset "lost you" timer
@@ -362,3 +386,25 @@ func _physics_process(delta: float) -> void: 	# Runs 60 times a second
 func _on_comedic_timing_body_entered(body: Node2D) -> void:
 	if body == _player:
 		start_patrol = true
+
+func _find_detour(goal: Vector2) -> Array[Vector2]:
+	var result : Array[Vector2] = []
+	var to_goal := goal - global_position
+	var vertical := absf(to_goal.y) >= absf(to_goal.x)	# Mostly up or down, so the wall is above or below him
+	var forward := Vector2(0.0, signf(to_goal.y)) if vertical else Vector2(signf(to_goal.x), 0.0)
+	var side := Vector2.RIGHT if vertical else Vector2.DOWN	# The way he can slide along the wall
+	var toward_goal := signf(to_goal.x) if vertical else signf(to_goal.y)	# The sideways direction that points at the goal
+	var best_cost := INF
+	for dir in [-1.0, 1.0]:	# Left and right (or up and down)
+		for step in range(4, 100, 4):	# Looks 4 px at a time, up to 96 px sideways
+			var offset : Vector2 = side * dir * step
+			if test_move(global_transform, offset):	# A wall blocks the sideways walk, so stop looking this way
+				break
+			var spot := global_position + offset
+			if not test_move(Transform2D(0.0, spot), forward * 14.0):	# From this spot he can walk forward
+				var cost := float(step) - (8.0 if dir == toward_goal else 0.0)	# The nearest gap wins, the one towards the goal a little more
+				if cost < best_cost:
+					best_cost = cost
+					result = [spot, spot + forward * 32.0]	# Sideways to the gap, then 32 px through it
+				break
+	return result

@@ -42,5 +42,5 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_guard_panel_helper_body_entered(_body: Node2D) -> void:
 	_used = false
-	sprite.modulate = Color.WHITE
+	sprite.frame = 1
 	# play click sfx maybe?

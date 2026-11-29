@@ -1,19 +1,21 @@
 extends Area2D
 
 signal activated
-@onready var sprite : Sprite2D = $Sprite2D
+@onready var sprite : AnimatedSprite2D = $Sprite2D
 var _player_inside := false
 var _used := false
 
 signal tutorial_show
 signal tutorial_hide
 
+func _ready() -> void:
+	sprite.frame = 1
+
 func _on_body_entered(_body):
 	_player_inside = true
 	if not _used:
 		tutorial_show.emit()
 	
-
 func _on_body_exited(_body):
 	_player_inside = false
 	tutorial_hide.emit()
@@ -34,7 +36,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	_used = true
 	tutorial_hide.emit()
-	sprite.modulate = Color.GREEN
+	sprite.frame = 0
 	activated.emit()
 
 

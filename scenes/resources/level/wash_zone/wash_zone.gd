@@ -27,6 +27,8 @@ func _wash_away(enemy: Node2D) -> void:
 	if enemy.has_meta("dying"):	# Already dying, so he can't die twice
 		return
 	enemy.set_meta("dying", true)	# The conversation helper stops his walk and skips his lines because of this
+	if enemy.has_method("mark_dead"):
+		enemy.mark_dead()
 	enemy.set_physics_process(false)
 	enemy.set_process(false)
 	enemy.set_deferred("collision_layer", 0)

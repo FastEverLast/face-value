@@ -32,6 +32,10 @@ func _kill_enemy(enemy: Node2D) -> void:
 	if enemy.has_meta("dying"):		# Already dying, so he cannot die twice
 		return
 	enemy.set_meta("dying", true)
+
+	if enemy.has_method("mark_dead"):
+		enemy.mark_dead()
+
 	enemy.set_physics_process(false)
 	enemy.set_process(false)
 	enemy.set_deferred("collision_layer", 0)

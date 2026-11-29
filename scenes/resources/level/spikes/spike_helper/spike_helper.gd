@@ -5,6 +5,7 @@ extends Area2D
 @export var spikes : Array[Node2D]
 @export var wait_between_spikes : Array[float]
 @export var stay_active := false
+@export var anim_speed := 1.0
 
 var _continue := true
 var _busy := 0
@@ -34,7 +35,11 @@ func _on_body_entered(body: Node2D) -> void:
 		if is_instance_valid(_player) and (spikes.all(func(x): return is_instance_valid(x))):	# Check so that the game doesn't crash if you die
 			if not consecutive:
 				for s in spikes:
-					await _spike_cycle(s)
+					_spike_cycle(s)
+				while _busy > 0:
+					if not is_inside_tree():
+						return
+					await get_tree().process_frame
 			else:
 				for s in spikes:
 					_spike_cycle(s)   # Runs in the background, otherwise EVERYTHING holds the consectutive spikes up
@@ -54,6 +59,9 @@ func _on_body_entered(body: Node2D) -> void:
 
 func _spike_cycle(s) -> void:
 	_busy += 1
+	if is_instance_valid(s):
+		s.animation.speed_scale = anim_speed
+	
 	if is_instance_valid(s):
 		await s.pop_out()
 	

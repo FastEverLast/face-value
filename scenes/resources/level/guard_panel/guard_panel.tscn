@@ -1,7 +1,29 @@
 [gd_scene format=3 uid="uid://ddnamdbtutcvx"]
 
 [ext_resource type="Script" uid="uid://xirpr3q2gmrb" path="res://scenes/resources/level/guard_panel/guard_panel.gd" id="1_1jbsl"]
-[ext_resource type="Texture2D" uid="uid://vhxo5kl2s5os" path="res://assets/sprites/controlpanel/controlpanel.png" id="2_1grc6"]
+[ext_resource type="Texture2D" uid="uid://bofsy2w7u7vdv" path="res://assets/sprites/controlpanel/guard_panel.png" id="2_1jbsl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1grc6"]
+atlas = ExtResource("2_1jbsl")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yr6mg"]
+atlas = ExtResource("2_1jbsl")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eu66n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1grc6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yr6mg")
+}],
+"loop": 0,
+"name": &"Guardpanel",
+"speed": 5.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_eu66n"]
 radius = 20.0
@@ -10,10 +32,11 @@ radius = 20.0
 collision_layer = 32
 script = ExtResource("1_1jbsl")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=112377106]
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1296266533]
 z_index = -1
-scale = Vector2(0.4, 0.4)
-texture = ExtResource("2_1grc6")
+sprite_frames = SubResource("SpriteFrames_eu66n")
+animation = &"Guardpanel"
+frame = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=210843011]
 shape = SubResource("CircleShape2D_eu66n")

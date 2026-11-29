@@ -110,7 +110,6 @@ speakers = [NodePath("../../Guards/Guard3"), NodePath("../../Guards/Guard2"), No
 audiences = [NodePath("../../Guards/Guard2"), NodePath("../../Guards/Guard3"), NodePath("../../Guards/Guard3"), NodePath("../../Guards/Guard2"), NodePath("../../Guards/Guard2")]
 lines = Array[String](["Oi! Did you hear about the prisoner?", "Sir, with all due respect, I don't believe those stories", "But if he did escape, I'm not paid enough to care", "Well I am and I WILL find him...", "Also, you're fired. Hand in your badge at the end of the day."])
 walk_direction = Vector2(-2, 0)
-guard = true
 base = true
 cat = true
 
@@ -120,7 +119,6 @@ speakers = [NodePath("../../Guards/Guard"), NodePath("../../Guards/Guard")]
 audiences = [NodePath("../../Player"), NodePath("../../Player")]
 lines = Array[String](["WHERE DID HE GO?!", "I now believe in ghosts..."])
 wait_time = 0.4
-guard = true
 base = true
 cat = true
 
@@ -130,12 +128,11 @@ speakers = [NodePath("../../Hound")]
 audiences = [NodePath("../../Player")]
 lines = Array[String](["Woof, WOOF!"])
 wait_time = 0.4
-guard = true
 base = true
 cat = true
 
 [node name="GuardPanel" parent="." index="12" unique_id=1548600339 instance=ExtResource("9_plydf")]
-position = Vector2(329, 6)
+position = Vector2(296, 8)
 
 [node name="Gate3" parent="." index="13" unique_id=670284961 instance=ExtResource("3_dd0lh")]
 position = Vector2(232, 24)
@@ -199,6 +196,7 @@ position = Vector2(176, 40)
 direction = 1
 distance = 180.0
 pan_time = 1.4
+one_shot = true
 
 [node name="GuardPanelHelper" parent="." index="23" unique_id=924847772 instance=ExtResource("17_1xax6")]
 position = Vector2(211, 32)

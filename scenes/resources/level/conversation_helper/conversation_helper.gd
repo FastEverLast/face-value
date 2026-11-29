@@ -43,7 +43,7 @@ func _on_body_entered(body : Node2D) -> void:
 	if _playing:
 		return
 	
-	var key : String = get_tree().current_scene.scene_file_path + "/" + str(name)	# Unique name for this conversation: the level plus this node's name
+	var key : String = get_tree().current_scene.scene_file_path + "/" + str(get_path())	# Unique name for this conversation: the level plus this node's name
 	if GameState.seen_conversations.has(key):	# Already seen, even before dying
 		return
 	

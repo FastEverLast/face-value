@@ -18,6 +18,7 @@ var spawn_at_checkpoint := false
 var entrances_used : Array[String] = []
 var seen_conversations :  Array[String] = []
 var used_pans : Array[String] = []
+var dead_enemies : Array[String] = []
 var active_spikes : Array[String] = []
 
 enum Form { BASE, GUARD, CAT, STATUE }
@@ -74,6 +75,7 @@ func reset():
 	seen_conversations.clear()
 	used_pans.clear()
 	active_spikes.clear()
+	dead_enemies.clear()
 	Lore.reset()
 	memory = 5
 	reset_level_state()

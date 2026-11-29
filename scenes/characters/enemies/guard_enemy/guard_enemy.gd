@@ -15,6 +15,7 @@ enum State { PATROL, SUSPICIOUS, ALERT, TALKING }
 @export var maximise_distance := false
 @export var patrol_offsets_high : Array[Vector2] = [Vector2(96, 0)]
 @export var comedic_timing := false
+@export var stay_dead := false
 
 @onready var vision : Node2D = $Vision			# We rotate this to turn the guards view
 @onready var los : RayCast2D = $LineOfSight		# Line of sight
@@ -71,6 +72,25 @@ func _ready() -> void:
 		start_patrol = false
 	
 	_set_state(State.PATROL)
+	
+	if stay_dead and GameState.dead_enemies.has(_dead_key()):
+		_stay_dead_setup()
+
+func _dead_key() -> String:
+	return get_tree().current_scene.scene_file_path + "#" + str(get_path())
+
+func mark_dead() -> void:	# The spikes and wash zones call this when they kill him
+	if stay_dead and not GameState.dead_enemies.has(_dead_key()):
+		GameState.dead_enemies.append(_dead_key())
+
+func _stay_dead_setup() -> void:
+	set_meta("dying", true) # The conversation helper skips his lines and stops his walk because of this
+	set_physics_process(false)
+	set_process(false)
+	collision_layer = 0
+	collision_mask = 0
+	$Vision/Cone.set_deferred("monitoring", false)
+	hide()
 
 func _on_cone_body_entered(body) -> void:	# Body can only be the player, since the mask is set to the player
 	if not body.is_in_group("player"): 

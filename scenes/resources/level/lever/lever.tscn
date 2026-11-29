@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://dom8mv3da8w3l"]
+
+[ext_resource type="Script" uid="uid://c1gepdsnpfd3m" path="res://scenes/resources/level/lever/lever.gd" id="1_7d7bo"]
+[ext_resource type="Texture2D" uid="uid://ccbtie048uac6" path="res://assets/sprites/lever/lever.png" id="1_swhon"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g04qb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sjr85"]
+atlas = ExtResource("1_swhon")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bed4f"]
+atlas = ExtResource("1_swhon")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6oxi1"]
+atlas = ExtResource("1_swhon")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n5fqj"]
+atlas = ExtResource("1_swhon")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r57tn"]
+atlas = ExtResource("1_swhon")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xvjha"]
+atlas = ExtResource("1_swhon")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_alj2j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sjr85")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bed4f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6oxi1")
+}],
+"loop": 0,
+"name": &"off",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n5fqj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r57tn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xvjha")
+}],
+"loop": 0,
+"name": &"on",
+"speed": 14.0
+}]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_7d7bo"]
+points = PackedVector2Array(2, 10, 4, 0, -2, 0, 0, 10)
+
+[node name="Lever" type="Area2D" unique_id=1568416516]
+script = ExtResource("1_7d7bo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=806024447]
+position = Vector2(0, 3)
+shape = SubResource("CapsuleShape2D_g04qb")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2136375848]
+sprite_frames = SubResource("SpriteFrames_alj2j")
+animation = &"off"
+frame = 2
+frame_progress = 1.0
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1785029031]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1561885803]
+position = Vector2(-1, 0)
+shape = SubResource("ConvexPolygonShape2D_7d7bo")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

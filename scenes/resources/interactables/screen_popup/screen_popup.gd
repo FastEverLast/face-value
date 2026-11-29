@@ -1,10 +1,17 @@
 extends Node2D
 
-@onready var ShiftButton := $Shift
+@onready var ShiftButton := $Shift if has_node("Shift") else $Interact
 @onready var screen_popup: Node2D = $"."
 @onready var _player : Node2D
 
+@export var shift_enabled := true
+@export var e_enabled := false
+
 var _shifted := false
+var _top := true
+var _right := false
+var _left := false
+
 
 const wait_time := 0.45
 
@@ -14,14 +21,26 @@ func _ready() -> void:
 	screen_popup.visible = false
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("wheel_open"):
-		_shifted = true
+	if shift_enabled:
+		if event.is_action_pressed("wheel_open"):
+			_shifted = true
+	elif e_enabled:
+		if event.is_action_pressed("interact"):
+			_shifted = true
+		
+# FOR SHIFT BUTTON:
 
 func _on_big_gate_interacted():		# Used to make sure the button doesn't appear multiple times because that would be weird...
+	_top = true													#
+	_left = false												#
+	_right = false												#
 	if GameState.current_form != GameState.Form.GUARD:			#
 		screen_popup.visible = true								#
 																#
 func _on_vent_double_wall_walked():#  <-------------------------#
+	_top = true													#
+	_left = false												#
+	_right = false												#
 	_shifted = false											#
 	await get_tree().create_timer(wait_time, false).timeout		#
 	if GameState.current_form != GameState.Form.CAT:			#
@@ -31,6 +50,9 @@ func _on_floor_button_released():#  <---------------------------/
 	_shifted = false
 	await get_tree().create_timer(wait_time, false).timeout
 	if _does_statue_exist() == false:
+		_top = true
+		_left = false
+		_right = false
 		screen_popup.visible = true
 	
 func _does_statue_exist() -> bool:
@@ -39,10 +61,51 @@ func _does_statue_exist() -> bool:
 			return true
 		
 	return false
+	
+# FOR INTERACT BUTTON:
+
+func _on_guard_panel_tutorial_show() -> void:
+	_top = true
+	_left = false
+	_right = false
+	_shifted = false									
+	await get_tree().create_timer(wait_time, false).timeout
+	screen_popup.visible = true
+
+
+func _on_guard_panel_tutorial_hide() -> void:
+	_shifted = true									
+	await get_tree().create_timer(wait_time, false).timeout
+	screen_popup.visible = false
+	
+	
+	
+func _on_lever_tutorial_show() -> void:
+	_top = false
+	_left = false
+	_right = true
+	_shifted = false									
+	await get_tree().create_timer(wait_time, false).timeout
+	screen_popup.visible = true
+	
+
+func _on_lever_tutorial_hide() -> void:
+	_shifted = true									
+	await get_tree().create_timer(wait_time, false).timeout
+	screen_popup.visible = false
+
+
+
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	if _shifted == false:
-		screen_popup.global_position = _player.global_position
+		if _top:
+			screen_popup.global_position = _player.global_position
+		elif _right:
+			screen_popup.global_position = _player.global_position + Vector2(16, 19) 
+		elif _left:
+			screen_popup.global_position = _player.global_position - Vector2(16, -19) 
+			
 	elif _shifted == true:
 		screen_popup.visible = false

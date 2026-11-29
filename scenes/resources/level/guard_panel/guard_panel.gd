@@ -1,20 +1,22 @@
 extends Area2D
 
 signal activated
-@onready var prompt : Label = $Prompt
 @onready var sprite : Sprite2D = $Sprite2D
 var _player_inside := false
 var _used := false
 
+signal tutorial_show
+signal tutorial_hide
 
 func _on_body_entered(_body):
 	_player_inside = true
 	if not _used:
-		prompt.visible = true
+		tutorial_show.emit()
+	
 
 func _on_body_exited(_body):
 	_player_inside = false
-	prompt.visible = false
+	tutorial_hide.emit()
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if _used or not _player_inside:
@@ -31,12 +33,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	
 	_used = true
-	prompt.visible = false
+	tutorial_hide.emit()
 	sprite.modulate = Color.GREEN
 	activated.emit()
 
 
-func _on_guard_panel_helper_body_entered(body: Node2D) -> void:
+func _on_guard_panel_helper_body_entered(_body: Node2D) -> void:
 	_used = false
 	sprite.modulate = Color.WHITE
 	# play click sfx maybe?

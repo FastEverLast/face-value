@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://btkdt7t7n8qcw"]
+
+[ext_resource type="Script" uid="uid://b3c4lhad3qaoy" path="res://scenes/resources/interactables/screen_popup/screen_popup.gd" id="1_mw0vg"]
+[ext_resource type="Texture2D" uid="uid://8k01trr4il11" path="res://assets/ui/buttons/animations/InteractSheet.png" id="2_mw0vg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mw0vg"]
+size = Vector2(188, 84)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pmyku"]
+atlas = ExtResource("2_mw0vg")
+region = Rect2(0, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ytvbg"]
+atlas = ExtResource("2_mw0vg")
+region = Rect2(32, 0, 32, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pmyku"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pmyku")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ytvbg")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
+
+[node name="ScreenPopupInteract" type="Node2D" unique_id=872099408]
+script = ExtResource("1_mw0vg")
+shift_enabled = false
+e_enabled = true
+
+[node name="Trigger" type="Area2D" parent="." unique_id=442027135]
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trigger" unique_id=1572287049]
+shape = SubResource("RectangleShape2D_mw0vg")
+
+[node name="Interact" type="AnimatedSprite2D" parent="." unique_id=1648758682]
+position = Vector2(0, -28)
+sprite_frames = SubResource("SpriteFrames_pmyku")
+autoplay = "default"

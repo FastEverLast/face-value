@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://dw4l135s5h2b3" path="res://scenes/resources/level/guard_stop/guard_stop.tscn" id="15_ps2vj"]
 [ext_resource type="PackedScene" uid="uid://cudtnxk8u0eqf" path="res://scenes/resources/level/camera_pan/camera_pan.tscn" id="16_sbmf2"]
 [ext_resource type="PackedScene" uid="uid://buxp4si0l6kq5" path="res://scenes/resources/level/guard_panel/guard_panel_helper/guard_panel_helper.tscn" id="17_1xax6"]
+[ext_resource type="PackedScene" uid="uid://btkdt7t7n8qcw" path="res://scenes/resources/interactables/screen_popup/screen_popup_interact.tscn" id="18_g7tkf"]
 
 [node name="Level1" unique_id=1515612743 instance=ExtResource("1_jwv3a")]
 
@@ -203,6 +204,9 @@ pan_time = 1.4
 position = Vector2(211, 32)
 rotation = 1.5707964
 
+[node name="ScreenPopupInteract" parent="." index="24" unique_id=872099408 instance=ExtResource("18_g7tkf")]
+position = Vector2(338, -12)
+
 [connection signal="activated" from="FloorButton" to="Gate/Gate" method="_on_floor_button_activated"]
 [connection signal="activated" from="FloorButton" to="Gate/Gate2" method="_on_floor_button_activated"]
 [connection signal="activated" from="FloorButton" to="Guards/Guard" method="_on_floor_button_activated"]
@@ -212,6 +216,8 @@ rotation = 1.5707964
 [connection signal="maximise_dist" from="ConversationHelper/ConversationHelper" to="Guards/Guard3" method="_on_conversation_helper_maximise_dist"]
 [connection signal="activated" from="GuardPanel" to="Gate3" method="_on_floor_button_activated"]
 [connection signal="activated" from="GuardPanel" to="Gate4" method="_on_floor_button_activated"]
+[connection signal="tutorial_hide" from="GuardPanel" to="ScreenPopupInteract" method="_on_guard_panel_tutorial_hide"]
+[connection signal="tutorial_show" from="GuardPanel" to="ScreenPopupInteract" method="_on_guard_panel_tutorial_show"]
 [connection signal="body_entered" from="GuardPanelHelper" to="GuardPanel" method="_on_guard_panel_helper_body_entered"]
 [connection signal="body_entered" from="GuardPanelHelper" to="Gate3" method="_on_guard_panel_helper_body_entered"]
 [connection signal="body_entered" from="GuardPanelHelper" to="Gate4" method="_on_guard_panel_helper_body_entered"]

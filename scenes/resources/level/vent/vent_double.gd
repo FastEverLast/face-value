@@ -67,6 +67,6 @@ func _on_z_detection_body_exited(body: Node2D) -> void:
 			top_half.z_index = 0
 
 
-func _on_player_detector_body_entered(body: Node2D) -> void:
+func _on_player_detector_body_entered(_body: Node2D) -> void:
 	if GameState.current_form != GameState.Form.CAT:
 		wall_walked.emit()

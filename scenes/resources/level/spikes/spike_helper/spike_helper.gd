@@ -16,7 +16,7 @@ func _ready() -> void:
 
 
 
-func _on_body_entered(body: Node2D) -> void:
+func _on_body_entered(_body: Node2D) -> void:
 	while _continue:
 		if (is_instance_valid(_player) == true) and (spikes.all(func(x): return is_instance_valid(x))):	# Check so that the game doesn't crash if you die
 			if not consecutive:

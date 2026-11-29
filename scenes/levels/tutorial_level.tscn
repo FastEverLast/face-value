@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://g0yk0vytfqor" path="res://scenes/resources/interactables/screen_popup/screen_popup.tscn" id="3_4xxee"]
 [ext_resource type="PackedScene" uid="uid://drk4ukekf0bn6" path="res://scenes/characters/enemies/guard_enemy/guard_enemy.tscn" id="4_61odd"]
 [ext_resource type="PackedScene" uid="uid://7a82y05tyroc" path="res://scenes/resources/level/conversation_helper/conversation_helper.tscn" id="5_6jffa"]
-[ext_resource type="PackedScene" uid="uid://bn70s6r752pd2" path="res://scenes/resources/level/gate/gate.tscn" id="6_jcy27"]
+[ext_resource type="PackedScene" uid="uid://bn70s6r752pd2" path="res://scenes/resources/level/gate/gate_side.tscn" id="6_jcy27"]
 [ext_resource type="PackedScene" uid="uid://ciqpycv1doga5" path="res://scenes/resources/level/floor_button/floor_button.tscn" id="7_xl0d0"]
 [ext_resource type="PackedScene" uid="uid://jp2bns3b10c4" path="res://scenes/resources/interactables/fragment/fragment.tscn" id="8_8r123"]
 [ext_resource type="PackedScene" uid="uid://dwk8hae3oh1ac" path="res://scenes/levels/exit_level/exit_level.tscn" id="9_bmrm0"]

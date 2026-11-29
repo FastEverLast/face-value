@@ -2,7 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://dkoqypbd3jl3a" path="res://scenes/base_level.tscn" id="1_jwv3a"]
 [ext_resource type="PackedScene" uid="uid://dwk8hae3oh1ac" path="res://scenes/levels/exit_level/exit_level.tscn" id="2_4tcl0"]
-[ext_resource type="PackedScene" uid="uid://bn70s6r752pd2" path="res://scenes/resources/level/gate/gate.tscn" id="3_dd0lh"]
+[ext_resource type="PackedScene" uid="uid://bn70s6r752pd2" path="res://scenes/resources/level/gate/gate_side.tscn" id="3_dd0lh"]
+[ext_resource type="PackedScene" uid="uid://d32v03qgudv5b" path="res://scenes/resources/level/gate/gate_front.tscn" id="4_4fww7"]
 [ext_resource type="PackedScene" uid="uid://ciqpycv1doga5" path="res://scenes/resources/level/floor_button/floor_button.tscn" id="4_bfxgj"]
 [ext_resource type="PackedScene" uid="uid://dvxygtm0tkjch" path="res://scenes/resources/level/vent/vent.tscn" id="5_dywbp"]
 [ext_resource type="PackedScene" uid="uid://drk4ukekf0bn6" path="res://scenes/characters/enemies/guard_enemy/guard_enemy.tscn" id="6_1seuy"]
@@ -46,11 +47,8 @@ position = Vector2(552, 248)
 
 [node name="Gate" type="Node" parent="." index="7" unique_id=1395862238]
 
-[node name="Gate" parent="Gate" index="0" unique_id=488032558 instance=ExtResource("3_dd0lh")]
-position = Vector2(536, 152)
-
-[node name="Gate2" parent="Gate" index="1" unique_id=682504524 instance=ExtResource("3_dd0lh")]
-position = Vector2(520, 152)
+[node name="GateFront" parent="Gate" index="0" unique_id=1412257607 instance=ExtResource("4_4fww7")]
+position = Vector2(528, 152)
 
 [node name="FloorButton" parent="." index="8" unique_id=607420037 instance=ExtResource("4_bfxgj")]
 position = Vector2(488, 200)
@@ -82,16 +80,22 @@ patrol_offsets_high = Array[Vector2]([Vector2(310, 45), Vector2(310, 165)])
 [node name="Guard4" parent="Guards" index="3" unique_id=1103787985 instance=ExtResource("6_1seuy")]
 position = Vector2(110, 130)
 patrol_offsets = Array[Vector2]([Vector2(0, 110)])
+patrol_speed = 60.0
+sus_time = 1.1
 detects_disguise = true
 
 [node name="Guard5" parent="Guards" index="4" unique_id=1095663531 instance=ExtResource("6_1seuy")]
 position = Vector2(110, 185)
 patrol_offsets = Array[Vector2]([Vector2(65, 55), Vector2(130, 0), Vector2(65, -55), Vector2(0, 0)])
+patrol_speed = 60.0
+sus_time = 1.1
 detects_disguise = true
 
 [node name="Guard6" parent="Guards" index="5" unique_id=2080569706 instance=ExtResource("6_1seuy")]
 position = Vector2(240, 240)
 patrol_offsets = Array[Vector2]([Vector2(0, -110)])
+patrol_speed = 60.0
+sus_time = 1.1
 detects_disguise = true
 
 [node name="Fragments" type="Node" parent="." index="10" unique_id=554463010]
@@ -117,7 +121,7 @@ cat = true
 position = Vector2(603, 84)
 speakers = [NodePath("../../Guards/Guard"), NodePath("../../Guards/Guard")]
 audiences = [NodePath("../../Player"), NodePath("../../Player")]
-lines = Array[String](["WHERE DID HE GO?!", "I now believe in ghosts..."])
+lines = Array[String](["WHERE DID HE GO?!", "I KNEW it! Ghosts are real..."])
 wait_time = 0.4
 base = true
 cat = true
@@ -205,11 +209,9 @@ rotation = 1.5707964
 [node name="ScreenPopupInteract" parent="." index="24" unique_id=872099408 instance=ExtResource("18_g7tkf")]
 position = Vector2(338, -12)
 
-[connection signal="activated" from="FloorButton" to="Gate/Gate" method="_on_floor_button_activated"]
-[connection signal="activated" from="FloorButton" to="Gate/Gate2" method="_on_floor_button_activated"]
+[connection signal="activated" from="FloorButton" to="Gate/GateFront" method="_on_floor_button_activated"]
 [connection signal="activated" from="FloorButton" to="Guards/Guard" method="_on_floor_button_activated"]
-[connection signal="released" from="FloorButton" to="Gate/Gate" method="_on_floor_button_released"]
-[connection signal="released" from="FloorButton" to="Gate/Gate2" method="_on_floor_button_released"]
+[connection signal="released" from="FloorButton" to="Gate/GateFront" method="_on_floor_button_released"]
 [connection signal="maximise_dist" from="ConversationHelper/ConversationHelper" to="Guards/Guard2" method="_on_conversation_helper_maximise_dist"]
 [connection signal="maximise_dist" from="ConversationHelper/ConversationHelper" to="Guards/Guard3" method="_on_conversation_helper_maximise_dist"]
 [connection signal="activated" from="GuardPanel" to="Gate3" method="_on_floor_button_activated"]

@@ -1,39 +1,48 @@
 extends StaticBody2D
 
-var _tween: Tween
 var _is_open := false
 var _pressed := 0
 @onready var sfx := $AudioStreamPlayer
 @export var required := 1
 @export var stay_open := false
 @onready var shape: CollisionShape2D = $CollisionShape2D
+@onready var animation := $AnimatedSprite2D
+
+func _ready() -> void:
+	animation.animation = "open"
+	animation.frame = 0
 
 
 func _open() -> void:
 	if _is_open:
 		return
+		
 	_is_open = true
 	await get_tree().create_timer(0.4, false).timeout
 	shape.set_deferred("disabled", true)
-	if _tween: _tween.kill()
-	_tween = create_tween()
-	_tween.tween_property(self, "modulate:a", 0.0, 0.5) # Replace with opening animation
-	sfx.play()
-	await get_tree().create_timer(0.47, false).timeout
-	sfx.stop()
+		
+	sfx.stream = load("res://assets/audio/sfx/game/gate_opening.wav")
+	sfx.play()	
+	animation.play("open")
+	await animation.animation_finished
+	
+
 
 func _close() -> void:
 	if _is_open == false:
 		return
+	
 	_is_open = false
 	await get_tree().create_timer(0.4, false).timeout
 	shape.set_deferred("disabled", false)
-	if _tween: _tween.kill()
-	_tween = create_tween()
-	_tween.tween_property(self, "modulate:a", 1.0, 0.5) # Replace with closing animation
-	sfx.play()
-	await get_tree().create_timer(0.47, false).timeout
-	sfx.stop()
+		
+	sfx.stream = load("res://assets/audio/sfx/game/gate_closing.wav")
+	sfx.play()	
+	animation.play("close")
+	await animation.animation_finished
+	
+	
+	
 
 func _on_floor_button_activated() -> void:
 	_pressed += 1

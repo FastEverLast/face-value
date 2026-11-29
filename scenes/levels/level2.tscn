@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://3lkwwre0hvr7" path="res://scenes/characters/enemies/hound_enemy/vent_side1.tscn" id="5_dj4wq"]
 [ext_resource type="PackedScene" uid="uid://bqh03bflgnj6u" path="res://scenes/characters/enemies/hound_enemy/vent_side2.tscn" id="6_k0mew"]
 [ext_resource type="PackedScene" uid="uid://drk4ukekf0bn6" path="res://scenes/characters/enemies/guard_enemy/guard_enemy.tscn" id="7_dj4wq"]
-[ext_resource type="PackedScene" uid="uid://bn70s6r752pd2" path="res://scenes/resources/level/gate/gate.tscn" id="8_b0vvs"]
+[ext_resource type="PackedScene" uid="uid://bn70s6r752pd2" path="res://scenes/resources/level/gate/gate_side.tscn" id="8_b0vvs"]
 [ext_resource type="PackedScene" uid="uid://ciqpycv1doga5" path="res://scenes/resources/level/floor_button/floor_button.tscn" id="9_oyk6k"]
 [ext_resource type="PackedScene" uid="uid://jp2bns3b10c4" path="res://scenes/resources/interactables/fragment/fragment.tscn" id="10_oyk6k"]
 [ext_resource type="PackedScene" uid="uid://dts0slnh7kwh4" path="res://scenes/resources/level/vent/vent_double.tscn" id="11_gycjm"]

@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://d32v03qgudv5b"]
+
+[ext_resource type="Script" uid="uid://cw30dtsv38ygd" path="res://scenes/resources/level/gate/gate_front.gd" id="1_6fh31"]
+[ext_resource type="Texture2D" uid="uid://b0jtlr04tmr3m" path="res://assets/sprites/grill_gate/front/grill_gate_front.png" id="2_4pvm8"]
+[ext_resource type="AudioStream" uid="uid://drkes0yhhnxa8" path="res://assets/audio/sfx/game/gate_opening.wav" id="2_6fh31"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cgyi0"]
+size = Vector2(31, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6fh31"]
+atlas = ExtResource("2_4pvm8")
+region = Rect2(32, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cgyi0"]
+atlas = ExtResource("2_4pvm8")
+region = Rect2(0, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_em36x"]
+atlas = ExtResource("2_4pvm8")
+region = Rect2(0, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_akd35"]
+atlas = ExtResource("2_4pvm8")
+region = Rect2(32, 0, 32, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_em36x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6fh31")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cgyi0")
+}],
+"loop": 0,
+"name": &"close",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_em36x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_akd35")
+}],
+"loop": 0,
+"name": &"open",
+"speed": 6.0
+}]
+
+[node name="GateFront" type="StaticBody2D" unique_id=1412257607]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_6fh31")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1653319407]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_cgyi0")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer2D" parent="." unique_id=2012876769]
+position = Vector2(0, -5)
+stream = ExtResource("2_6fh31")
+volume_db = -6.0
+bus = &"SFX"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1672642057]
+z_index = -1
+sprite_frames = SubResource("SpriteFrames_em36x")
+animation = &"open"

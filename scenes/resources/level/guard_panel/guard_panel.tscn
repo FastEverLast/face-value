@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://xirpr3q2gmrb" path="res://scenes/resources/level/guard_panel/guard_panel.gd" id="1_1jbsl"]
 [ext_resource type="Texture2D" uid="uid://bofsy2w7u7vdv" path="res://assets/sprites/controlpanel/guard_panel.png" id="2_1jbsl"]
+[ext_resource type="AudioStream" uid="uid://dpgk2e2lwy1cf" path="res://assets/audio/sfx/game/guard_panel.wav" id="3_1grc6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1grc6"]
 atlas = ExtResource("2_1jbsl")
@@ -25,8 +26,11 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_eu66n"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_rvhmc"]
 radius = 20.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rbs2f"]
+size = Vector2(16, 16)
 
 [node name="GuardPanel" type="Area2D" unique_id=1548600339]
 collision_layer = 32
@@ -39,7 +43,19 @@ animation = &"Guardpanel"
 frame = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=210843011]
-shape = SubResource("CircleShape2D_eu66n")
+shape = SubResource("CircleShape2D_rvhmc")
+
+[node name="ActivateSound" type="AudioStreamPlayer" parent="." unique_id=2106502486]
+stream = ExtResource("3_1grc6")
+volume_db = 5.0
+bus = &"SFX"
+
+[node name="Solid" type="StaticBody2D" parent="." unique_id=1820747624]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Solid" unique_id=358435063]
+shape = SubResource("RectangleShape2D_rbs2f")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

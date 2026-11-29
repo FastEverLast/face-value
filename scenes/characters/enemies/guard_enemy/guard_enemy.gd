@@ -268,22 +268,23 @@ func _repatrol(_position_guard, reason) -> void:	# Starts patrolling in the new 
 
 func _alert(delta, sees):
 	if _resetting == false:
-		if sees:
-			_last_seen = _player.global_position	# If he sees you, he sets the last_seen pos to your current positon
-			_lost_timer = 0.0						# Reset lost timer, because he sees you...
-			_move_toward(_last_seen, chase_speed)
-			
-			if global_position.distance_to(_player.global_position) < 14.0 and not _caught: # If you are within 14 pixels of him, and _caught is still false, make it true
-				_caught = true
-				SceneManager.caught() # Pretty obvious what this does...
-		else:
-			_lost_timer += delta
-				
-			if global_position.distance_to(_last_seen) > 4.0:	# If he is more than 4 pixels away from where he last saw you, keep running there!
+		if start_patrol:
+			if sees:
+				_last_seen = _player.global_position	# If he sees you, he sets the last_seen pos to your current positon
+				_lost_timer = 0.0						# Reset lost timer, because he sees you...
 				_move_toward(_last_seen, chase_speed)
 				
-			if _lost_timer >= lose_time:	# Give up, you lost the player ;)
-				_repatrol(global_position, "lost_player")
+				if global_position.distance_to(_player.global_position) < 14.0 and not _caught: # If you are within 14 pixels of him, and _caught is still false, make it true
+					_caught = true
+					SceneManager.caught() # Pretty obvious what this does...
+			else:
+				_lost_timer += delta
+					
+				if global_position.distance_to(_last_seen) > 4.0:	# If he is more than 4 pixels away from where he last saw you, keep running there!
+					_move_toward(_last_seen, chase_speed)
+					
+				if _lost_timer >= lose_time:	# Give up, you lost the player ;)
+					_repatrol(global_position, "lost_player")
 
 func start_talking() -> void:
 	talking = true
@@ -335,6 +336,7 @@ func _on_conversation_helper_maximise_dist() -> void:
 		for p in range(patrol_offsets_high.size()):
 			_points.append(patrol_offsets_high[p])
 		patrol_speed = patrol_speed * 1.4
+		_index = 0 
 		_resetting = false
 
 
@@ -344,6 +346,7 @@ func _on_floor_button_activated() -> void:
 		_points = []
 		for p in range(patrol_offsets_high.size()):
 			_points.append(patrol_offsets_high[p])
+		_index = 0 
 		_resetting = false
 
 
@@ -367,4 +370,5 @@ func _on_camera_pan_body_exited(_body: Node2D) -> void:    # Probably a one-time
 		_points = []
 		for p in range(patrol_offsets_high.size()):
 			_points.append(patrol_offsets_high[p])
+		_index = 0 
 		_resetting = false

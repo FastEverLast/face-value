@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cictcjbt3gqo5" path="res://scenes/characters/player/statue_character/statue_character.gd" id="1_ighq5"]
 [ext_resource type="Texture2D" uid="uid://dlm2p43ucglmt" path="res://assets/characters/player/statue/sprite/statue_you_had_to_check_the_code_to_figure_out_what_this_was.png" id="2_ighq5"]
+[ext_resource type="AudioStream" uid="uid://bwlpk1el7e1vv" path="res://assets/audio/sfx/game/statue_pushing.wav" id="3_jhray"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_alj2j"]
 size = Vector2(10, 7)
@@ -29,6 +30,10 @@ shape = SubResource("RectangleShape2D_alj2j")
 [node name="DetectionShape" type="CollisionShape2D" parent="Detection" unique_id=233611170]
 position = Vector2(-0.5, -5)
 shape = SubResource("RectangleShape2D_ighq5")
+
+[node name="PushSound" type="AudioStreamPlayer" parent="." unique_id=1200053596]
+stream = ExtResource("3_jhray")
+bus = &"SFX"
 
 [connection signal="body_entered" from="Detection" to="." method="_on_detection_body_entered"]
 [connection signal="body_exited" from="Detection" to="." method="_on_detection_body_exited"]

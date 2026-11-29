@@ -19,6 +19,7 @@ extends Area2D
 
 var _playing := false
 var _player : Node2D = null
+var _emitted := false
 
 signal maximise_dist
 signal get_him
@@ -45,7 +46,9 @@ func _on_body_entered(body : Node2D) -> void:
 	
 	var key : String = get_tree().current_scene.scene_file_path + "/" + str(get_path())	# Unique name for this conversation: the level plus this node's name
 	if GameState.seen_conversations.has(key):	# Already seen, even before dying
-		maximise_dist.emit()
+		if _emitted == false:
+			_emitted = true
+			maximise_dist.emit()
 		return
 	
 	if speakers.size() != lines.size() or audiences.size() != lines.size():

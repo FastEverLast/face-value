@@ -1,7 +1,10 @@
 extends Area2D
 
 signal activated
+
 @onready var sprite : AnimatedSprite2D = $Sprite2D
+@onready var activate_sound : AudioStreamPlayer = $ActivateSound
+
 var _player_inside := false
 var _used := false
 
@@ -37,6 +40,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	_used = true
 	tutorial_hide.emit()
 	sprite.frame = 0
+	activate_sound.play()
 	activated.emit()
 
 

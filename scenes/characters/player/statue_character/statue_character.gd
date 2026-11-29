@@ -3,7 +3,10 @@ class_name Statue
 
 var _player : Node2D = null
 var _pushing := false
-var _ghost := false	# True while the player is still overlapping the new statue and can walk through it
+var _ghost := false		# True while the player is still overlapping the new statue and can walk through it
+var _move_time := 0.0
+
+@onready var push_sound : AudioStreamPlayer = $PushSound
 
 # Constants are better
 const _push_speed := 60.0	# Higher number = lighter, Lower number = heavier 
@@ -38,6 +41,16 @@ func _physics_process(_delta: float) -> void:
 	
 	velocity = target_velocity
 	move_and_slide()
+	
+	var moving := get_real_velocity().length() > 20.0
+	if moving:
+		_move_time += _delta
+	else:
+		_move_time = 0.0
+	if _move_time > 0.1 and not push_sound.playing:
+		push_sound.play()
+	elif not moving and push_sound.playing:
+		push_sound.stop()
 
 
 func _on_detection_body_entered(body: Node2D) -> void:

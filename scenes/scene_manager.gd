@@ -26,7 +26,7 @@ func change_level(path: String, show_level_lines := false) -> void:
 	tween.tween_property(fade, "modulate:a", 1.0, 0.4)
 	await tween.finished
 	
-	if _show_level_lines:
+	if show_level_lines and path != "res://scenes/ui/menu/main_menu.tscn":	# Only real level changes, never the menu
 		fade.color = Color.BLACK
 		get_tree().paused = true
 		await _show_level_lines()

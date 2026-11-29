@@ -74,6 +74,7 @@ animations = [{
 size = Vector2(14, 14)
 
 [node name="Spikes" type="Area2D" unique_id=177238991]
+z_index = -1
 collision_layer = 0
 script = ExtResource("1_frp7t")
 

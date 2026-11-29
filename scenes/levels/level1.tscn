@@ -151,7 +151,7 @@ position = Vector2(176, 296)
 position = Vector2(140, 267)
 patrol_offsets = Array[Vector2]([Vector2(36, 14), Vector2(72, 0)])
 chase_speed = 100.0
-sus_time = 0.7
+sus_time = 0.5
 vent_side_1 = [NodePath("../VentSide1")]
 vent_side_2 = [NodePath("../VentSide2")]
 

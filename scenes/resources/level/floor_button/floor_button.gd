@@ -24,6 +24,7 @@ func _on_body_entered(_body: Node2D) -> void:
 		sprite.frame = 2
 		activated.emit()
 		press_sound.play()
+		await press_sound.finished
 
 
 func _on_body_exited(_body: Node2D) -> void:
@@ -34,3 +35,4 @@ func _on_body_exited(_body: Node2D) -> void:
 		sprite.frame = 1
 		released.emit()
 		release_sound.play()
+		await release_sound.finished

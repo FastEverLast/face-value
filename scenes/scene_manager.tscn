@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://by8qwvcko06qb" path="res://scenes/scene_manager.gd" id="1_we8k5"]
 [ext_resource type="FontFile" uid="uid://c6ou6hvi7o73f" path="res://assets/font/comic-8.ttf" id="2_65mdo"]
+[ext_resource type="AudioStream" uid="uid://bkglw5bjcevvh" path="res://assets/audio/sfx/ui/chatter.wav" id="3_b81s6"]
 
 [node name="SceneManager" type="Node" unique_id=1974011946]
 process_mode = 3
@@ -63,3 +64,7 @@ theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
+
+[node name="TypeSound" type="AudioStreamPlayer" parent="." unique_id=1860344808]
+stream = ExtResource("3_b81s6")
+bus = &"SFX"

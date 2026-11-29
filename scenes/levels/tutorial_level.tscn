@@ -73,12 +73,6 @@ position = Vector2(273, -96)
 [node name="ExitLevel" parent="ExitLevels" index="0" unique_id=1225360685 instance=ExtResource("9_bmrm0")]
 position = Vector2(648, 96)
 next_level = "uid://b8k6bvvxrw22k"
-direction_in = null
-locked = null
-min_memory = null
-spaces_between = null
-extra = null
-extra_died = null
 
 [node name="VentDouble" parent="." index="12" unique_id=458495889 instance=ExtResource("10_77k6j")]
 position = Vector2(160, -8)

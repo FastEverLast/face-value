@@ -4,10 +4,11 @@ extends Node
 @onready var fade_color_normal := fade.color	# Remembers the normal fade color
 @onready var level_change_header: Label = $CanvasLayer/LevelChangeHeader
 @onready var level_change_text: Label = $CanvasLayer/LevelChangeText
+@onready var type_sound: AudioStreamPlayer = $TypeSound
 
 var busy := false
 var catching := false
-
+var _typed_chars := 0
 var just_died := false
 
 
@@ -45,15 +46,27 @@ func _show_level_lines() -> void:
 	level_change_header.text = entry[0]
 	level_change_text.text = entry[1]
 	level_change_text.visible_ratio = 0.0
+	_typed_chars = 0
 	
 	var tween := create_tween()
 	tween.tween_property(level_change_header, "modulate:a", 0.7, 0.6)	# The entry number fades in, dim
 	tween.tween_property(level_change_text, "modulate:a", 1.0, 0.1)
-	tween.tween_property(level_change_text, "visible_ratio", 1.0, 0.045 * entry[1].length())	# The line types itself out
+	tween.tween_method(_type_step, 0.0, 1.0, 0.045 * entry[1].length())
 	tween.tween_interval(1.8)	# Holds so it can be read
 	tween.tween_property(level_change_text, "modulate:a", 0.0, 0.8)
 	tween.parallel().tween_property(level_change_header, "modulate:a", 0.0, 0.8)
+	type_sound.stop()
 	await tween.finished
+
+func _type_step(ratio: float) -> void:
+	level_change_text.visible_ratio = ratio	# Same typing as before
+	var shown := int(ratio * level_change_text.text.length())	# Letters visible now
+	if shown != _typed_chars:
+		_typed_chars = shown
+		if shown % 2 == 0:
+			type_sound.play(0.5)
+	if ratio >= 1.0:
+		get_tree().create_timer(0.06).timeout.connect(type_sound.stop)
 
 func restart_level():
 	GameState.reset() # agreed fix: reset memory and form on restart

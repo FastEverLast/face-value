@@ -31,6 +31,7 @@ func _on_body_entered(body):
 					GameState.memory_at_level_start += 4
 					for i in range(1, 5):
 						var new_fragment = _fragment.instantiate()
+						new_fragment.show_lore = false
 						if direction_in == Vector2.LEFT:
 							new_fragment.position = global_position - Vector2((i*spaces_between), 0) - Vector2(extra, 0)
 						elif direction_in == Vector2.RIGHT:
@@ -40,6 +41,7 @@ func _on_body_entered(body):
 					GameState.memory_at_level_start += 2
 					for i in range(1, 3):
 						var new_fragment = _fragment.instantiate()
+						new_fragment.show_lore = false
 						if direction_in == Vector2.LEFT:
 							new_fragment.position = global_position - Vector2((i*spaces_between), 0) - Vector2(extra, 0)
 						elif direction_in == Vector2.RIGHT:
@@ -49,6 +51,7 @@ func _on_body_entered(body):
 			elif GameState.entrances_used.has(get_tree().current_scene.scene_file_path) and (SceneManager.just_died) and (GameState.memory <= min_memory):
 				for i in range((min_memory - GameState.memory)+1):
 					var new_fragment = _fragment.instantiate()
+					new_fragment.show_lore = false
 					if direction_in == Vector2.LEFT:
 						new_fragment.position = global_position - Vector2((i*spaces_between), 0) - Vector2(extra_died, 0)
 					elif direction_in == Vector2.RIGHT:
@@ -65,7 +68,6 @@ func _on_body_entered(body):
 	GameState.prepare_next_level()
 	SceneManager.change_level(next_level, true)
 	_used = false
-
 
 func _update_look():
 	if locked:

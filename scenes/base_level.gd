@@ -7,3 +7,12 @@ func _ready() -> void:
 	Lore.start_level(get_tree().current_scene.scene_file_path)	# Remembers where the story is, so dying replays the same lines
 	$UI.visible = true
 	GameState.start_level(free_retries)
+	
+	if GameState.spawn_at_checkpoint:
+		GameState.spawn_at_checkpoint = false
+		var player : Node2D = get_tree().get_first_node_in_group("player")
+		if player != null and GameState.checkpoint_has_position and get_tree().current_scene.scene_file_path == GameState.checkpoint_level:
+			player.global_position = GameState.checkpoint_position	#Move him to the checkpoint
+			var cam : Camera2D = player.get_node_or_null("Camera2D")
+			if cam != null:
+				cam.reset_smoothing()

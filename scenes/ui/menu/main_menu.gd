@@ -13,7 +13,8 @@ func _ready() -> void:
 
 func _on_start_game_pressed() -> void:
 	GameState.reset()
-	SceneManager.change_level("res://scenes/levels/tutorial_level.tscn")
+	GameState.spawn_at_checkpoint = true
+	SceneManager.change_level(GameState.checkpoint_level)
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 

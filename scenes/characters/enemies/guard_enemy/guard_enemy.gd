@@ -47,6 +47,7 @@ var _resetting := false
 var _start_attack := false
 var target_patrol: Vector2
 var start_patrol := true
+var _cutscene_walk := false
 
 const PATROL_COLOR := Color(0.9, 0.95, 1.0, 0.16)
 const SUS_COLOR := Color(1.0, 0.55, 0.0, 0.40)
@@ -99,7 +100,7 @@ func _can_see_player() -> bool:
 									# Returns false if it hits a wall, and true when he does not. 
 	
 func _move_toward(target: Vector2, speed: float) -> void:
-	if (_start_attack == false) and (_player != null) and ((target == _player.global_position) and (_can_see_player() == false)): # So that the enemy doesn't chase you if you are behind a wall
+	if (_start_attack == false) and (_player != null) and ((target == _player.global_position) and (_can_see_player() == false) and (_cutscene_walk == false)): # So that the enemy doesn't chase you if you are behind a wall
 		return		
 	else:
 		var dir: Vector2 = global_position.direction_to(target)		# Direction to gives an arrow of length 1 that points at the target	

@@ -1,6 +1,8 @@
 extends Node
 
 const MAX_MEMORY = 10
+const SAVE_PATH := "user://checkpoint.cfg"	# Save file on the players computer
+
 var memory := 5
 var current_form:Form = Form.BASE
 var wheel_open : bool = false
@@ -9,9 +11,14 @@ var hidden_count := 0
 var reading := false
 var memory_at_level_start := 5
 var free_retries := false
+var checkpoint_level := "res://scenes/levels/tutorial_level.tscn"
+var checkpoint_position := Vector2.ZERO
+var checkpoint_has_position := false # False: use the normal entrance
+var spawn_at_checkpoint := false
 var entrances_used : Array[String] = []
 var seen_conversations :  Array[String] = []
 var used_pans : Array[String] = []
+var active_spikes : Array[String] = []
 
 enum Form { BASE, GUARD, CAT, STATUE }
 
@@ -22,8 +29,32 @@ func change_memory(amount):
 	memory = clampi(memory + amount, 0, MAX_MEMORY)
 	memory_changed.emit(memory)
 	if memory == 0:
-		SceneManager.change_level("res://scenes/levels/tutorial_level.tscn")
+		spawn_at_checkpoint = true
+		SceneManager.change_level(checkpoint_level)
 		reset()
+
+func save_checkpoint(level: String, pos: Vector2) -> void:
+	checkpoint_level = level
+	checkpoint_position = pos
+	checkpoint_has_position = true
+	var cfg := ConfigFile.new()
+	cfg.set_value("checkpoint", "level", level)
+	cfg.set_value("checkpoint", "x", pos.x)
+	cfg.set_value("checkpoint", "y", pos.y)
+	cfg.save(SAVE_PATH)
+
+func load_checkpoint() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load(SAVE_PATH) != OK:
+		return
+	var level : String = cfg.get_value("checkpoint", "level", checkpoint_level)
+	
+	if not ResourceLoader.exists(level):
+		return
+	
+	checkpoint_level = level
+	checkpoint_position = Vector2(cfg.get_value("checkpoint", "x", 0.0), cfg.get_value("checkpoint", "y", 0.0))
+	checkpoint_has_position = true
 
 func shift_to(form):
 	if shift_lock > 0 or reading:
@@ -42,6 +73,7 @@ func reset():
 	entrances_used.clear()
 	seen_conversations.clear()
 	used_pans.clear()
+	active_spikes.clear()
 	Lore.reset()
 	memory = 5
 	reset_level_state()

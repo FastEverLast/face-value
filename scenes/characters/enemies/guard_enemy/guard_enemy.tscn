@@ -17,7 +17,7 @@ shader = ExtResource("4_s3ds3")
 shader_parameter/beam_color = Color(1, 0.95, 0.7, 0.45)
 shader_parameter/levels = 4.0
 
-[node name="Guard" type="CharacterBody2D" unique_id=179134705]
+[node name="Guard" type="CharacterBody2D" unique_id=179134705 groups=["enemy"]]
 collision_layer = 4
 collision_mask = 258
 motion_mode = 1

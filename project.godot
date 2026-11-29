@@ -40,6 +40,10 @@ project/assembly_name="testgame"
 
 enabled=PackedStringArray("res://addons/backstitch/plugin.cfg")
 
+[global_group]
+
+enemy=""
+
 [input]
 
 pause={

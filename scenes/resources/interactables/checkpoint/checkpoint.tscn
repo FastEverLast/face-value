@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b5vr0hg7jih5p"]
 
 [ext_resource type="Texture2D" uid="uid://6ppf2jwaunam" path="res://assets/sprites/checkpoint/checkpoint.png" id="1_qh8jq"]
+[ext_resource type="Script" uid="uid://dw7amhmc31dka" path="res://scenes/resources/interactables/checkpoint/checkpoint.gd" id="1_u5y6u"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u5y6u"]
 atlas = ExtResource("1_qh8jq")
@@ -44,6 +45,7 @@ size = Vector2(14, 25)
 [node name="Checkpoint" type="StaticBody2D" unique_id=483919689]
 collision_layer = 2
 collision_mask = 0
+script = ExtResource("1_u5y6u")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=125831952]
 sprite_frames = SubResource("SpriteFrames_ojcq4")

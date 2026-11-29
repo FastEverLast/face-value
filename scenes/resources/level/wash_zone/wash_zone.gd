@@ -1,10 +1,12 @@
 extends Area2D
 
+@export var flash_white := true
 @onready var animation := $AnimatedSprite2D
 
 var _inside := false
 
 func _ready() -> void:
+	set_collision_mask_value(3, true)
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	GameState.form_changed.connect(_on_form_changed)
@@ -12,12 +14,51 @@ func _ready() -> void:
 	add_to_group("activated")
 	
 func _on_body_entered(body):
+	if body.is_in_group("enemy") and not body.is_in_group("hound"):
+		_wash_away(body)
+		return
 	if not body.is_in_group("player"):
 		return
 	_inside = true
 	_strip.call_deferred()
 	get_tree().call_group("activated", "activated_func")
+
+func _wash_away(enemy: Node2D) -> void:
+	if enemy.has_meta("dying"):	# Already dying, so he can't die twice
+		return
+	enemy.set_meta("dying", true)	# The conversation helper stops his walk and skips his lines because of this
+	enemy.set_physics_process(false)
+	enemy.set_process(false)
+	enemy.set_deferred("collision_layer", 0)
+	enemy.set_deferred("collision_mask", 0)
 	
+	for child in enemy.get_children():
+		if child is AudioStreamPlayer:
+			child.stop()	# Footsteps off
+	for node_name in ["Vision", "LineOfSight", "SpeechBubble"]:
+		var node = enemy.get_node_or_null(node_name)
+		if node != null:
+			node.hide()
+	var cone = enemy.get_node_or_null("Vision/Cone")
+	if cone != null:
+		cone.set_deferred("monitoring", false)
+	
+	var sprite = enemy.get_node_or_null("Sprite2D")
+	if sprite == null:
+		enemy.hide()
+		return
+	
+	var tween := create_tween().set_parallel()	# Everything below runs at the same time
+	
+	if flash_white:
+		tween.tween_property(sprite, "modulate", Color(3.0, 3.0, 3.0), 0.15)	# Flashes bright white
+		tween.tween_property(sprite, "scale", sprite.scale * Vector2(0.1, 1.3), 0.45).set_delay(0.15)	# Gets thin and tall
+	tween.tween_property(sprite, "position:y", sprite.position.y - 10.0, 0.45).set_delay(0.15)	# Rises away
+	tween.tween_property(sprite, "modulate:a", 0.0, 0.45).set_delay(0.15)	# Fades out
+	await tween.finished
+	if is_instance_valid(enemy):
+		enemy.hide()	# He stays in the level, switched off and hidden
+
 func activated_func() -> void:
 	animation.animation = "activated"
 

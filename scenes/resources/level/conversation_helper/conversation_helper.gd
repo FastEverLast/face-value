@@ -3,11 +3,15 @@ extends Area2D
 @export var speakers : Array[Node2D]
 @export var audiences : Array[Node2D]
 @export var lines : Array[String]
+
+@export var walk_during := false
+@export var walk_points : Array[Vector2]
+
 @export var pause_between := 0.5
 @export var walk_direction : Vector2
 @export var walk_time := 0.6
 @export var wait_time := 0.0
-@export var guard := false
+@export var is_guard := false
 @export var base := false
 @export var cat := false
 @export var chase_scene := false
@@ -33,7 +37,7 @@ func _ready() -> void:
 func _on_body_entered(body : Node2D) -> void:
 	if not body.is_in_group("player"):
 		return
-	if ((GameState.current_form != GameState.Form.GUARD) and guard) and ((GameState.current_form != GameState.Form.BASE) and base) and ((GameState.current_form != GameState.Form.CAT) and cat):
+	if ((GameState.current_form != GameState.Form.GUARD) and is_guard) and ((GameState.current_form != GameState.Form.BASE) and base) and ((GameState.current_form != GameState.Form.CAT) and cat):
 		return
 		
 	if _playing:
@@ -65,6 +69,9 @@ func _on_body_entered(body : Node2D) -> void:
 		var speaker : Node2D = speakers[x]
 		var audience : Node2D = audiences[x] # Lets the speaker know who to turn to.
 		
+		if speaker.has_meta("dying"): # Dead guard says nothing
+			continue
+		
 		for guard in speakers: 
 			if guard == speaker:
 				guard.face(audience) # Look at who you are talking to.
@@ -75,6 +82,17 @@ func _on_body_entered(body : Node2D) -> void:
 			
 		var bubble : Node = speaker.get_node("SpeechBubble")
 		await bubble.say(lines[x]) # Wait until he has finished his line.
+		
+		if walk_during and x < walk_points.size() and walk_points[x] != Vector2.ZERO:
+			for g in speakers:
+				if g == speaker:
+					g._cutscene_walk = true
+					while not g.has_meta("dying") and g.global_position.distance_to(walk_points[x]) > 2.0:
+						g._move_toward(walk_points[x], 50.0)
+						await get_tree().physics_frame # One step per physics frame
+					g._cutscene_walk = false
+					g.velocity = Vector2.ZERO
+		
 		await get_tree().create_timer(pause_between, false).timeout
 		
 	for guard in speakers:

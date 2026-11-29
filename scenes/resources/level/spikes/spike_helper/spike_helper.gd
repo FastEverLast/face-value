@@ -4,19 +4,31 @@ extends Area2D
 @export var consecutive := false
 @export var spikes : Array[Node2D]
 @export var wait_between_spikes : Array[float]
+@export var stay_active := false
 
 var _continue := true
 var _busy := 0
 var _running := false
 var _player : Node2D
 
+func _key() -> String:
+	return get_tree().current_scene.scene_file_path + "#" + str(name)
+
 func _ready() -> void:
 	_player = get_tree().get_first_node_in_group("player")
+	
+	if stay_active and GameState.active_spikes.has(_key()):
+		_on_body_entered.call_deferred(_player)
 
 func _on_body_entered(body: Node2D) -> void:
-	if not body.is_in_group("player") or _running:
+	if _running:
+		return
+	if not (body.is_in_group("player") or body.is_in_group("enemy")):
 		return
 	_running = true
+	
+	if stay_active and not GameState.active_spikes.has(_key()):
+		GameState.active_spikes.append(_key())
 	
 	while _continue and is_inside_tree():
 		if is_instance_valid(_player) and (spikes.all(func(x): return is_instance_valid(x))):	# Check so that the game doesn't crash if you die

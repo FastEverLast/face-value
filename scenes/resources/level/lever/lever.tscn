@@ -64,6 +64,7 @@ animations = [{
 points = PackedVector2Array(2, 10, 4, 0, -2, 0, 0, 10)
 
 [node name="Lever" type="Area2D" unique_id=1568416516]
+collision_layer = 5
 script = ExtResource("1_7d7bo")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=806024447]

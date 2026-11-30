@@ -84,6 +84,7 @@ metadata/_tc_uuid = "855079209550903134"
 
 [node name="Pickup" type="AudioStreamPlayer" parent="." unique_id=740496722]
 stream = ExtResource("3_b4k5d")
+volume_db = -2.873
 bus = &"SFX"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

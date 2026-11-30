@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://ds0iv12lyy4fm" path="res://assets/tilesets/sets/Set-Fade.png" id="4_kilm2"]
 [ext_resource type="Texture2D" uid="uid://bkoam63xy5p1b" path="res://assets/tilesets/sets/Set-Fade-Inverted.png" id="5_e3rpq"]
 [ext_resource type="Texture2D" uid="uid://cycdame7becke" path="res://assets/tilesets/sets/Set-Floors.png" id="5_fgk76"]
-[ext_resource type="Texture2D" uid="uid://scrwdt3owvfk" path="res://assets/tilesets/tiles/sprites/Gate.png" id="5_rd5e1"]
+[ext_resource type="Texture2D" uid="uid://scrwdt3owvfk" path="res://assets/tilesets/tiles/sprites/gate.png" id="5_rd5e1"]
 [ext_resource type="Texture2D" uid="uid://c7gyd37semurb" path="res://assets/tilesets/tiles/sprites/staircase.png" id="7_tm5bv"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6su7b"]

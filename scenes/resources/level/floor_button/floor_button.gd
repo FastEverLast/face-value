@@ -6,6 +6,9 @@ signal released
 @onready var press_sound : AudioStreamPlayer = $PressSound
 @onready var release_sound : AudioStreamPlayer = $ReleaseSound
 
+@export var only_activated_by : Node2D
+@export var needs_specific := false
+
 var _bodies_on := 0
 
 # Called when the node enters the scene tree for the first time.
@@ -18,8 +21,12 @@ func _process(_delta: float) -> void:
 	pass
 
 
-func _on_body_entered(_body: Node2D) -> void:
+func _on_body_entered(body: Node2D) -> void:
 	_bodies_on += 1
+	
+	if needs_specific and (body != only_activated_by):
+			return	
+	
 	if _bodies_on == 1:
 		sprite.frame = 2
 		activated.emit()
@@ -27,9 +34,13 @@ func _on_body_entered(_body: Node2D) -> void:
 		await press_sound.finished
 
 
-func _on_body_exited(_body: Node2D) -> void:
+func _on_body_exited(body: Node2D) -> void:
 	if not is_inside_tree():
 		return
+		
+	if needs_specific and (body != only_activated_by):
+			return	
+			
 	_bodies_on -= 1
 	if _bodies_on == 0:
 		sprite.frame = 1

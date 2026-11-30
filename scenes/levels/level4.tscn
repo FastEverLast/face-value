@@ -826,8 +826,21 @@ patrol_offsets = Array[Vector2]([Vector2(0, 140), Vector2(100, 140), Vector2(100
 patrol_speed = 60.0
 detects_disguise = true
 
-[node name="HidingSpot2" parent="." index="60" unique_id=1584199628 instance=ExtResource("15_5sfmg")]
+[node name="Guard9" parent="." index="60" unique_id=1114530040 instance=ExtResource("5_f62st")]
+position = Vector2(-416, 40)
+patrol_offsets = Array[Vector2]([Vector2(-126, 0), Vector2(-120, 135), Vector2(-120, 0)])
+patrol_speed = 60.0
+sus_time = 1.0
+comedic_timing = true
+
+[node name="HidingSpot2" parent="." index="61" unique_id=1584199628 instance=ExtResource("15_5sfmg")]
 position = Vector2(-376, 376)
+
+[node name="HidingSpot3" parent="." index="62" unique_id=40200173 instance=ExtResource("15_5sfmg")]
+position = Vector2(-552, 24)
+
+[node name="ComedicTiming2" parent="." index="63" unique_id=505189002 instance=ExtResource("12_tsmbm")]
+position = Vector2(-544, 136)
 
 [connection signal="activated" from="Lever" to="SpikesChaseCorner/SpikeHelper" method="_on_lever_activated"]
 [connection signal="deactivated" from="Lever" to="SpikesChaseCorner/SpikeHelper" method="_on_lever_deactivated"]
@@ -863,3 +876,4 @@ position = Vector2(-376, 376)
 [connection signal="body_entered" from="ComedicTiming" to="Guard5" method="_on_comedic_timing_body_entered"]
 [connection signal="activated" from="FloorButton2" to="GateFront3" method="_on_floor_button_activated"]
 [connection signal="released" from="FloorButton2" to="GateFront3" method="_on_floor_button_released"]
+[connection signal="body_entered" from="ComedicTiming2" to="Guard9" method="_on_comedic_timing_body_entered"]

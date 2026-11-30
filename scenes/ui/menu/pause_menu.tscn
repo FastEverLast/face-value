@@ -154,21 +154,6 @@ script = ExtResource("2_ux7g8")
 metadata/_tc_offline_added = true
 metadata/_tc_uuid = "1002206517175709107"
 
-[node name="Save" type="Button" parent="PanelContainer/VBoxContainer" unique_id=485567708]
-layout_mode = 2
-size_flags_vertical = 3
-size_flags_stretch_ratio = 12.0
-theme_override_constants/h_separation = 4
-theme_override_fonts/font = ExtResource("1_n54lc")
-theme_override_font_sizes/font_size = 21
-theme_override_styles/normal = SubResource("StyleBoxFlat_msl3b")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_2yk66")
-theme_override_styles/hover = SubResource("StyleBoxFlat_mb26x")
-text = "Save"
-script = ExtResource("2_ux7g8")
-metadata/_tc_offline_added = true
-metadata/_tc_uuid = "3322439395751058873"
-
 [node name="QuitToMainMenu" type="Button" parent="PanelContainer/VBoxContainer" unique_id=402720635]
 layout_mode = 2
 size_flags_vertical = 3

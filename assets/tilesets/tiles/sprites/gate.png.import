@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://scrwdt3owvfk"
-path="res://.godot/imported/Gate.png-177a15ce696879770bc1cbd8c1d8863b.ctex"
+path="res://.godot/imported/gate.png-9e921899daf7199dfc6ff60aceb8a4ec.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tilesets/tiles/sprites/Gate.png"
-dest_files=["res://.godot/imported/Gate.png-177a15ce696879770bc1cbd8c1d8863b.ctex"]
+source_file="res://assets/tilesets/tiles/sprites/gate.png"
+dest_files=["res://.godot/imported/gate.png-9e921899daf7199dfc6ff60aceb8a4ec.ctex"]
 
 [params]
 

@@ -29,7 +29,7 @@ func _ready() -> void:
 	
 func _on_changed(lever : Area2D, on : bool) -> void:
 	_state[lever] = on
-	_refresh(true)
+	_refresh(_loaded)
 
 func _refresh(animate : bool) -> void:
 	var done := false
@@ -38,7 +38,12 @@ func _refresh(animate : bool) -> void:
 			done = _state.values().all(func(v): return v)
 		else:
 			done = _state.values().any(func(v): return v)
-		
+	
+	if animate and pan_to_show and done != _done and not _busy:
+		_done = done
+		_show_with_camera(done)	# The camera shows it, and the picture changes only when it arrives
+		return
+	
 	if done:
 		sprite.frame = 1
 	else:
@@ -48,3 +53,52 @@ func _refresh(animate : bool) -> void:
 		scale = Vector2(1.4, 1.4)
 		create_tween().tween_property(self, "scale", Vector2.ONE, 0.2).set_ease(Tween.EASE_OUT)
 	_done = done
+
+func _set_look(done : bool) -> void:
+	sprite.frame = 1 if done else 2	# 1 = tick, 2 = cross
+	scale = Vector2(1.4, 1.4)	# Little pop
+	create_tween().tween_property(self, "scale", Vector2.ONE, 0.2).set_ease(Tween.EASE_OUT)
+
+func _show_with_camera(done : bool) -> void:
+	_busy = true
+	var cam := get_viewport().get_camera_2d()
+	if cam == null:
+		_set_look(done)
+		_busy = false
+		return
+	
+	GameState.reading = true	# Freeze the player while the camera travels
+	await get_tree().create_timer(delay_before, false).timeout	# Let the lever visibly flip first
+	
+	var target : Vector2 = global_position - cam.get_parent().global_position	# Offset that centres the camera on this square
+	var half : Vector2 = get_viewport_rect().size / cam.zoom * 0.5
+	if absf(target.x) < half.x * 0.7 and absf(target.y) < half.y * 0.7:	# Already on screen, no pan needed
+		_set_look(done)
+		GameState.reading = false
+		_busy = false
+		return
+	
+	if not cam.has_meta("base_zoom"):
+		cam.set_meta("base_zoom", cam.zoom)
+	var base : Vector2 = cam.get_meta("base_zoom")
+	var travel := clampf(target.length() / pan_speed, 0.7, 2.5)	# Longer distance = longer pan, never abrupt
+	
+	var go := create_tween()
+	go.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)	# Slow start, slow stop: no jerk, no motion sickness
+	go.tween_property(cam, "offset", target, travel)
+	go.parallel().tween_property(cam, "zoom", base - Vector2.ONE * zoom_out, travel)
+	await go.finished
+	
+	await get_tree().create_timer(0.25, false).timeout	# Let the eye settle
+	_set_look(done)	# The picture changes only now, when the camera has arrived
+	await get_tree().create_timer(hold_time, false).timeout
+	
+	var back := create_tween()
+	back.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	back.tween_property(cam, "offset", Vector2.ZERO, travel)
+	back.parallel().tween_property(cam, "zoom", base, travel)
+	await back.finished
+	
+	GameState.reading = false	# Player can move again
+	_busy = false
+	_refresh(false)	# Make sure the picture matches the real state

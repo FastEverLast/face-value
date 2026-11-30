@@ -59,6 +59,8 @@ func _on_body_entered(body : Node2D) -> void:
 	
 	await get_tree().create_timer(wait_time, false).timeout
 	
+	print("HELPER FIRED: ", get_path(), " scene=", get_tree().current_scene.scene_file_path, " lines=", lines.size(), " walk_dir=", walk_direction, " walk_time=", walk_time, " wait=", wait_time, "name=", self.name)
+	
 	_playing = true
 	GameState.reading = true
 	

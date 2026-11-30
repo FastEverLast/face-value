@@ -150,7 +150,7 @@ position = Vector2(176, 296)
 
 [node name="Hound" parent="." index="16" unique_id=284663861 node_paths=PackedStringArray("vent_side_1", "vent_side_2") instance=ExtResource("11_nkeig")]
 position = Vector2(140, 267)
-patrol_offsets = Array[Vector2]([Vector2(36, 14), Vector2(72, 0)])
+patrol_offsets = Array[Vector2]([Vector2(36, 14), Vector2(62, 0)])
 chase_speed = 100.0
 sus_time = 0.5
 vent_side_1 = [NodePath("../VentSide1")]

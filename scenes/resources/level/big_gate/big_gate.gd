@@ -2,6 +2,9 @@ extends Node2D
 
 @export_multiline var message : String = "..."
 @export var depth_line := 13.5
+@export var is_medium := false
+@export var needed := 0
+@export var connected_levers : Array[Node2D]
 @onready var player : Node2D = get_tree().get_first_node_in_group("player")
 @onready var body_collision: CollisionShape2D = $StaticBody2D/DoorShape
 @onready var sprite: AnimatedSprite2D = $StaticBody2D/AnimatedSprite2D
@@ -11,6 +14,7 @@ signal interacted
 var _is_open := false
 var _told := false
 var _player_near := false
+var counter := 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -28,10 +32,22 @@ func _process(_delta: float) -> void:
 		z_index = 1
 
 func _on_trigger_body_entered(body: Node2D) -> void:
+	if is_medium == false:
+		if GameState.current_form == GameState.Form.GUARD:
+			_open()
+	elif is_medium:
+		for l in connected_levers:
+			if l._current_state:
+				counter += 1
+		
+		if counter == needed:
+			_open()
+		else:
+			counter = 0	
+		
+			
 	if not body.is_in_group("player"):
-		return
-	if GameState.current_form == GameState.Form.GUARD:
-		_open()
+			return
 	_player_near = true
 	if _told or _is_open:
 		return

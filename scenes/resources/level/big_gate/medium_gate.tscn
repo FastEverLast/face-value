@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://br4bxfboijq2m"]
 
+[ext_resource type="Script" uid="uid://bwxv45j1vo5f4" path="res://scenes/resources/level/big_gate/big_gate.gd" id="1_4gjfk"]
 [ext_resource type="Texture2D" uid="uid://b3qjon202n1ni" path="res://assets/tilesets/tiles/animations/medium_gate.png" id="1_xfwns"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4gjfk"]
@@ -37,6 +38,7 @@ size = Vector2(28.5, 19)
 size = Vector2(94, 56.5)
 
 [node name="MediumGate" type="Node2D" unique_id=653222151]
+script = ExtResource("1_4gjfk")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1219984787]
 collision_layer = 2
@@ -63,3 +65,6 @@ shape = SubResource("RectangleShape2D_f3kk5")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Trigger" unique_id=57854039]
 position = Vector2(0, 9.75)
 shape = SubResource("RectangleShape2D_1lf5x")
+
+[connection signal="body_entered" from="Trigger" to="." method="_on_trigger_body_entered"]
+[connection signal="body_exited" from="Trigger" to="." method="_on_trigger_body_exited"]

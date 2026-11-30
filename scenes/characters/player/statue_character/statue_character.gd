@@ -34,10 +34,13 @@ func _physics_process(_delta: float) -> void:
 	
 	if _pushing and input_dir != Vector2.ZERO and GameState.reading == false and GameState.wheel_open == false: # No movement if changing form or reading
 		var to_statue : Vector2 = _player.global_position.direction_to(global_position)	# Arrow of length 1 from player to statue
-		var move_dir : Vector2 = input_dir.normalized()	# Direction the player wants to walk in, length 1
-		
-		if move_dir.dot(to_statue) > 0.7:	# The dot product is 1 if both arrows point the same way, 0 if sideways, -1 if opposite. Above 0.7 means the player is walking towards the statue
-			target_velocity = move_dir * _push_speed	# Push in the way the player is walking
+		var best := Vector2.ZERO	# The straight direction we will push in
+		var best_dot := 0.5	# A held key must point at the statue at least this much (0.5 is about 60 degrees)
+		for dir in [Vector2(signf(input_dir.x), 0.0), Vector2(0.0, signf(input_dir.y))]:	# The horizontal and the vertical key that are held
+			if dir != Vector2.ZERO and dir.dot(to_statue) > best_dot:	# The key that points at the statue best wins
+				best = dir
+				best_dot = dir.dot(to_statue)
+		target_velocity = best * _push_speed	# Always straight, never diagonal
 	
 	velocity = target_velocity
 	move_and_slide()

@@ -7,6 +7,8 @@ extends Area2D
 @export var stay_active := false
 @export var anim_speed := 1.0
 @export var lever : Area2D
+@export var start_lowered := false
+@export var lever_only := false
 
 var _continue := true
 var _busy := 0
@@ -21,8 +23,13 @@ func _ready() -> void:
 	
 	if stay_active and GameState.active_spikes.has(_key()):
 		_on_body_entered.call_deferred(_player)
+	
+	if start_lowered:
+		_lower_all.call_deferred()
 
 func _on_body_entered(body: Node2D) -> void:
+	if lever_only:
+		return
 	if _running:
 		return
 	if not (body.is_in_group("player") or body.is_in_group("enemy")):
@@ -87,8 +94,15 @@ func _spike_cycle(s) -> void:
 
 func _on_lever_activated() -> void:
 	_continue = true
+	if _running:
+		return
 	run_spikes()
 
 
 func _on_lever_deactivated() -> void:
 	_continue = false
+
+func _lower_all() -> void:
+	for s in spikes:
+		if is_instance_valid(s):
+			s.lower_now()

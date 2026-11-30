@@ -4,6 +4,11 @@ extends Area2D
 
 var _activated := false
 
+func lower_now() -> void:
+	animation.animation = "subtract"
+	animation.stop()
+	animation.frame = animation.sprite_frames.get_frame_count("subtract") - 1
+
 func pop_out() -> void:
 	_activated = true
 	animation.animation = "pop_out"
@@ -58,12 +63,36 @@ func _kill_enemy(enemy: Node2D) -> void:
 	if sprite == null:
 		enemy.hide()
 		return
-		
-	var tween := create_tween().set_parallel()
-	tween.tween_property(sprite, "modulate", Color(1.0, 0.15, 0.15), 0.12)
-	tween.tween_property(sprite, "scale", sprite.scale * Vector2(1.5, 0.15), 0.3).set_delay(0.12).set_ease(Tween.EASE_IN)
-	tween.tween_property(sprite, "position:y", sprite.position.y + 4.0, 0.3).set_delay(0.12)	# Sinks onto the spikes
-	tween.tween_property(sprite, "modulate:a", 0.0, 0.3).set_delay(0.12)						# Fades out
+	
+	var burst := CPUParticles2D.new()
+	burst.one_shot = true
+	burst.amount = 10
+	burst.lifetime = 0.45
+	burst.explosiveness = 1.0
+	burst.direction = Vector2(0, -1)
+	burst.spread = 50.0
+	burst.initial_velocity_min = 30.0
+	burst.initial_velocity_max = 70.0
+	burst.gravity = Vector2(0, 220)
+	burst.scale_amount_min = 1.5
+	burst.scale_amount_max = 2.5
+	burst.color = Color(0.75, 0.1, 0.1)	# Change this if you want gray instead
+	burst.position = enemy.global_position + Vector2(0, -6)
+	enemy.get_parent().add_child(burst)
+	burst.emitting = true
+	get_tree().create_timer(1.0).timeout.connect(burst.queue_free)
+	
+	var side := 1.0 if randf() > 0.5 else -1.0 # Falls to the left or the right based on a random value
+	var start_y : float = sprite.position.y # Remember were the prite normally sits
+	var tween := create_tween()
+	tween.tween_property(sprite, "modulate", Color(2.0, 2.0, 2.0), 0.05)
+	tween.tween_property(sprite, "position:y", start_y - 3.0, 0.08).set_ease(Tween.EASE_OUT)	# Jolts up, as if the spikes lifted him
+	tween.tween_property(sprite, "rotation", side * PI / 2.0, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)	# Falls over sideways, pivoting at his feet
+	tween.parallel().tween_property(sprite, "position:y", start_y, 0.3)	# Comes back down while falling
+	tween.parallel().tween_property(sprite, "modulate", Color(0.4, 0.1, 0.1), 0.3)	# Goes dark red while falling
+	tween.tween_interval(0.5)	# Lies there for half a second
+	tween.tween_property(sprite, "modulate:a", 0.0, 0.5)	# Fades away
+	
 	await tween.finished
 	if is_instance_valid(enemy):
 		enemy.hide()

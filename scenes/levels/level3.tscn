@@ -27,17 +27,19 @@ position = Vector2(-132, -25)
 [node name="ExitLevel" parent="." index="5" unique_id=1225360685 instance=ExtResource("2_s1j21")]
 position = Vector2(-120, -32)
 scale = Vector2(-1, 1)
-direction_in = Vector2(0.4, 0)
+direction_in = Vector2(1, 0)
 
 [node name="SpikesChaseCorner" type="Node" parent="." index="6" unique_id=1845818043]
 
 [node name="SpikeHelper" parent="SpikesChaseCorner" index="0" unique_id=1059427073 node_paths=PackedStringArray("spikes") instance=ExtResource("3_t275y")]
-position = Vector2(-172, -32)
+position = Vector2(-56, -40)
 rotation = 1.5707964
 time_inbetween = 0.2
 spikes = [NodePath("../Spikes3"), NodePath("../Spikes2"), NodePath("../Spikes4"), NodePath("../Spikes"), NodePath("../Spikes5"), NodePath("../Spikes9"), NodePath("../Spikes6"), NodePath("../Spikes8"), NodePath("../Spikes7")]
 wait_between_spikes = Array[float]([0.2, 0.0, 0.2, 0.0, 0.0, 0.2, 0.0, 0.2, 0.0])
 anim_speed = 6.0
+start_lowered = true
+lever_only = true
 
 [node name="Spikes" parent="SpikesChaseCorner" index="1" unique_id=177238991 instance=ExtResource("4_f5jb5")]
 position = Vector2(24, -56)

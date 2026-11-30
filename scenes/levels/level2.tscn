@@ -525,6 +525,9 @@ next_level = "uid://je2ymt68ugw7"
 [node name="Fragment2" parent="." index="39" unique_id=207455145 instance=ExtResource("10_oyk6k")]
 position = Vector2(295, 281)
 
+[node name="Fragment3" parent="." index="40" unique_id=256899313 instance=ExtResource("10_oyk6k")]
+position = Vector2(552, 200)
+
 [connection signal="activated" from="FloorButton" to="Gate" method="_on_floor_button_activated"]
 [connection signal="activated" from="FloorButton" to="Gate2" method="_on_floor_button_activated"]
 [connection signal="released" from="FloorButton" to="Gate" method="_on_floor_button_released"]

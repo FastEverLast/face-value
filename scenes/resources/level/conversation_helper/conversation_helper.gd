@@ -18,6 +18,7 @@ extends Area2D
 @export var forward_walk_time := 3.0
 @export var funny_surprise := false
 @export var corridor : Node2D
+@export var automatic_move_speed := 50.0
 
 var _playing := false
 var _player : Node2D = null
@@ -45,12 +46,16 @@ func _on_body_entered(body : Node2D) -> void:
 		
 	if _playing:
 		return
+		
+	
 	
 	var key : String = get_tree().current_scene.scene_file_path + "/" + str(get_path())	# Unique name for this conversation: the level plus this node's name
 	if GameState.seen_conversations.has(key):	# Already seen, even before dying
 		if _emitted == false:
 			_emitted = true
 			maximise_dist.emit()
+		if funny_surprise:
+			corridor.visible = true
 		return
 	
 	if speakers.size() != lines.size() or audiences.size() != lines.size():
@@ -60,8 +65,6 @@ func _on_body_entered(body : Node2D) -> void:
 	_player = body
 	
 	await get_tree().create_timer(wait_time, false).timeout
-	
-	print("HELPER FIRED: ", get_path(), " scene=", get_tree().current_scene.scene_file_path, " lines=", lines.size(), " walk_dir=", walk_direction, " walk_time=", walk_time, " wait=", wait_time, "name=", self.name)
 	
 	_playing = true
 	GameState.reading = true
@@ -96,7 +99,7 @@ func _on_body_entered(body : Node2D) -> void:
 				if g == speaker:
 					g._cutscene_walk = true
 					while not g.has_meta("dying") and g.global_position.distance_to(walk_points[x]) > 2.0:
-						g._move_toward(walk_points[x], 50.0)
+						g._move_toward(walk_points[x], automatic_move_speed)
 						await get_tree().physics_frame # One step per physics frame
 					g._cutscene_walk = false
 					g.velocity = Vector2.ZERO
@@ -127,6 +130,7 @@ func _on_body_entered(body : Node2D) -> void:
 		maximise_dist.emit()
 		if funny_surprise:
 			corridor.visible = true
+
 
 
 func _on_stop_chase_body_entered(_body: Node2D) -> void:

@@ -372,3 +372,7 @@ func _on_camera_pan_body_exited(_body: Node2D) -> void:    # Probably a one-time
 			_points.append(patrol_offsets_high[p])
 		_index = 0 
 		_resetting = false
+
+
+func _on_comedic_timing_2_body_entered(body: Node2D) -> void:
+	pass # Replace with function body.

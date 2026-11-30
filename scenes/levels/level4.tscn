@@ -533,11 +533,15 @@ patrol_offsets = Array[Vector2]([Vector2(0, -96)])
 sus_time = 0.8
 detects_disguise = true
 
-[node name="FloorButtonGreen" parent="." index="37" unique_id=477127825 instance=ExtResource("18_ev8xs")]
+[node name="FloorButtonGreen" parent="." index="37" unique_id=477127825 node_paths=PackedStringArray("only_activated_by") instance=ExtResource("18_ev8xs")]
 position = Vector2(-336, 280)
+only_activated_by = NodePath("../StatueGreen")
+needs_specific = true
 
-[node name="FloorButtonRed" parent="." index="38" unique_id=1347680972 instance=ExtResource("19_q6dln")]
+[node name="FloorButtonRed" parent="." index="38" unique_id=1347680972 node_paths=PackedStringArray("only_activated_by") instance=ExtResource("19_q6dln")]
 position = Vector2(-439, 104)
+only_activated_by = NodePath("../StatueRed")
+needs_specific = true
 
 [node name="StatueGreen" parent="." index="39" unique_id=662923737 instance=ExtResource("19_qtppw")]
 position = Vector2(-217, 301)

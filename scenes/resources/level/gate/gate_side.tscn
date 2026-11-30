@@ -102,7 +102,7 @@ shape = SubResource("RectangleShape2D_r6r88")
 [node name="AudioStreamPlayer" type="AudioStreamPlayer2D" parent="." unique_id=560231215]
 position = Vector2(0, -5)
 stream = ExtResource("2_xq3l7")
-volume_db = -5.0
+volume_db = -7.5
 bus = &"SFX"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1569424907]

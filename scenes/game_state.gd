@@ -20,6 +20,7 @@ var seen_conversations :  Array[String] = []
 var used_pans : Array[String] = []
 var dead_enemies : Array[String] = []
 var active_spikes : Array[String] = []
+var flicked_levers : Array[String] = []
 
 enum Form { BASE, GUARD, CAT, STATUE }
 
@@ -76,6 +77,7 @@ func reset():
 	used_pans.clear()
 	active_spikes.clear()
 	dead_enemies.clear()
+	flicked_levers.clear()
 	Lore.reset()
 	memory = 5
 	reset_level_state()

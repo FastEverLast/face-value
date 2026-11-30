@@ -10,6 +10,8 @@ var _move_time := 0.0
 
 # Constants are better
 const _push_speed := 60.0	# Higher number = lighter, Lower number = heavier 
+const _loop_end := 1.0
+const _loop_start := 0.35
 
 func _ready() -> void:
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING 	# Fixes issues so godot doesn't treat up and down differently from left and right
@@ -54,6 +56,8 @@ func _physics_process(_delta: float) -> void:
 		push_sound.play()
 	elif not moving and push_sound.playing:
 		push_sound.stop()
+	if push_sound.playing and push_sound.get_playback_position() > _loop_end:
+		push_sound.play(_loop_start)
 
 
 func _on_detection_body_entered(body: Node2D) -> void:

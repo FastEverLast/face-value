@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://d0idneed1so0e"]
+
+[ext_resource type="Script" uid="uid://5ygckfmu3gbi" path="res://scenes/resources/level/indicator_square/indicator_square.gd" id="1_4yn41"]
+[ext_resource type="Texture2D" uid="uid://butsego7n4gp7" path="res://assets/sprites/indicator_square/indicators.png" id="1_6bxav"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rbs2f"]
+size = Vector2(16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4yn41"]
+atlas = ExtResource("1_6bxav")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7rgta"]
+atlas = ExtResource("1_6bxav")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ohjxm"]
+atlas = ExtResource("1_6bxav")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eu66n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4yn41")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7rgta")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ohjxm")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="IndicatorSquare" type="Area2D" unique_id=1554802696]
+z_index = -1
+collision_layer = 0
+script = ExtResource("1_4yn41")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=376361938]
+shape = SubResource("RectangleShape2D_rbs2f")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1394728013]
+sprite_frames = SubResource("SpriteFrames_eu66n")
+frame = 2

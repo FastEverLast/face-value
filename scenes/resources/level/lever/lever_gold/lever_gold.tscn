@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://gx1howeffsrt"]
+
+[ext_resource type="Script" uid="uid://c1gepdsnpfd3m" path="res://scenes/resources/level/lever/lever.gd" id="1_d2g3m"]
+[ext_resource type="Texture2D" uid="uid://sj4axu1v51wc" path="res://assets/sprites/lever/lever_golden.png" id="2_uf2t8"]
+[ext_resource type="AudioStream" uid="uid://dbhr78jw1anxk" path="res://assets/audio/sfx/game/lever.wav" id="3_3viw8"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g04qb"]
+radius = 7.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dnel1"]
+atlas = ExtResource("2_uf2t8")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ki5u"]
+atlas = ExtResource("2_uf2t8")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h5j8d"]
+atlas = ExtResource("2_uf2t8")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x6ux5"]
+atlas = ExtResource("2_uf2t8")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ggbs1"]
+atlas = ExtResource("2_uf2t8")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ip6lu"]
+atlas = ExtResource("2_uf2t8")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eu66n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dnel1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ki5u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h5j8d")
+}],
+"loop": 0,
+"name": &"off",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x6ux5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ggbs1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ip6lu")
+}],
+"loop": 0,
+"name": &"on",
+"speed": 14.0
+}]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_7d7bo"]
+points = PackedVector2Array(2, 10, 4, 0, -2, 0, 0, 10)
+
+[node name="LeverGold" type="Area2D" unique_id=1568416516]
+collision_layer = 5
+script = ExtResource("1_d2g3m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=806024447]
+position = Vector2(0, 3)
+shape = SubResource("CapsuleShape2D_g04qb")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2136375848]
+sprite_frames = SubResource("SpriteFrames_eu66n")
+animation = &"on"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1785029031]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1561885803]
+position = Vector2(-1, 0)
+shape = SubResource("ConvexPolygonShape2D_7d7bo")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1966627803]
+stream = ExtResource("3_3viw8")
+volume_db = -1.5
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

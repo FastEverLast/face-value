@@ -133,6 +133,7 @@ interact={
 2d_physics/layer_8="Statue"
 2d_physics/layer_9="CatGap"
 2d_physics/layer_10="GuardStop"
+2d_physics/layer_11="FunnyCorridor"
 
 [physics]
 

@@ -16,6 +16,8 @@ extends Area2D
 @export var cat := false
 @export var chase_scene := false
 @export var forward_walk_time := 3.0
+@export var funny_surprise := false
+@export var corridor : Node2D
 
 var _playing := false
 var _player : Node2D = null
@@ -123,6 +125,8 @@ func _on_body_entered(body : Node2D) -> void:
 		
 	else:
 		maximise_dist.emit()
+		if funny_surprise:
+			corridor.visible = true
 
 
 func _on_stop_chase_body_entered(_body: Node2D) -> void:

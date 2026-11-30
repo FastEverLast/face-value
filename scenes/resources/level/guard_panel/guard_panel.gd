@@ -40,6 +40,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	_used = true
 	tutorial_hide.emit()
 	sprite.frame = 0
+	activate_sound.volume_db = 5.0
+	activate_sound.stream = load("res://assets/audio/sfx/game/guard_panel.wav")
 	activate_sound.play()
 	activated.emit()
 
@@ -47,4 +49,6 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_guard_panel_helper_body_entered(_body: Node2D) -> void:
 	_used = false
 	sprite.frame = 1
-	# play click sfx maybe?
+	activate_sound.volume_db = 6.4
+	activate_sound.stream = load("res://assets/audio/sfx/game/lever.wav") 	# Yeah yeah IK IK
+	activate_sound.play()

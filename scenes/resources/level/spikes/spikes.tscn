@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bscxcocxyqo0r" path="res://scenes/resources/level/spikes/spikes.gd" id="1_frp7t"]
 [ext_resource type="Texture2D" uid="uid://bmh1hhpjdpunb" path="res://assets/sprites/spikes/spikes.png" id="2_frp7t"]
+[ext_resource type="AudioStream" uid="uid://dlxolo8kqpo1m" path="res://assets/audio/sfx/game/funny_die_sfx.wav" id="3_frp7t"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5faq6"]
 atlas = ExtResource("2_frp7t")
@@ -85,5 +86,9 @@ animation = &"subtract"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1544480747]
 shape = SubResource("RectangleShape2D_dbw8a")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1118097696]
+stream = ExtResource("3_frp7t")
+volume_db = -5.933
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

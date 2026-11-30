@@ -1,6 +1,9 @@
 extends Area2D
 
 @onready var animation := $AnimatedSprite2D
+@onready var die_sfx := $AudioStreamPlayer2D
+
+@export var allow_death_sounds := true
 
 var _activated := false
 
@@ -93,6 +96,15 @@ func _kill_enemy(enemy: Node2D) -> void:
 	tween.tween_interval(0.5)	# Lies there for half a second
 	tween.tween_property(sprite, "modulate:a", 0.0, 0.5)	# Fades away
 	
+	if allow_death_sounds:
+		var random_start := randf_range(0.02, 0.12)				# So that all the guards' death sounds don't play at the same time
+		await get_tree().create_timer(random_start).timeout
+		die_sfx.stream = load("res://assets/audio/sfx/game/guard_death_by_blade.wav")
+		die_sfx.play()
+	
 	await tween.finished
+	
+	
+	
 	if is_instance_valid(enemy):
 		enemy.hide()

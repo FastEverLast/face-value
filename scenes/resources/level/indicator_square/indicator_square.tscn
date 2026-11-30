@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://5ygckfmu3gbi" path="res://scenes/resources/level/indicator_square/indicator_square.gd" id="1_4yn41"]
 [ext_resource type="Texture2D" uid="uid://butsego7n4gp7" path="res://assets/sprites/indicator_square/indicators.png" id="1_6bxav"]
+[ext_resource type="AudioStream" uid="uid://bi86aijegajaf" path="res://assets/audio/sfx/game/tense.wav" id="3_7rgta"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rbs2f"]
 size = Vector2(16, 16)
@@ -46,3 +47,7 @@ shape = SubResource("RectangleShape2D_rbs2f")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1394728013]
 sprite_frames = SubResource("SpriteFrames_eu66n")
 frame = 2
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1303166673]
+stream = ExtResource("3_7rgta")
+volume_db = -2.666

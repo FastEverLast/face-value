@@ -42,12 +42,20 @@ func _on_vent_double_wall_walked():#  <-------------------------#
 	_left = false												#
 	_right = false												#
 	_shifted = false											#
+																#
+	if not is_inside_tree():									#
+		return													#
+																#
 	await get_tree().create_timer(wait_time, false).timeout		#
 	if GameState.current_form != GameState.Form.CAT:			#
 		screen_popup.visible = true								#
 																#
 func _on_floor_button_released():#  <---------------------------/
 	_shifted = false
+	
+	if not is_inside_tree():	
+		return
+		
 	await get_tree().create_timer(wait_time, false).timeout
 	if _does_statue_exist() == false:
 		_top = true
@@ -74,8 +82,16 @@ func _on_guard_panel_tutorial_show() -> void:
 
 
 func _on_guard_panel_tutorial_hide() -> void:
-	_shifted = true									
+	_shifted = true			
+							
+	if not is_inside_tree():	
+		return
+		
 	await get_tree().create_timer(wait_time, false).timeout
+	
+	if not is_inside_tree():	
+		return
+		
 	screen_popup.visible = false
 	
 	
@@ -84,7 +100,11 @@ func _on_lever_tutorial_show() -> void:
 	_top = false
 	_left = false
 	_right = true
-	_shifted = false									
+	_shifted = false	
+							
+	if not is_inside_tree():	
+		return	
+			
 	await get_tree().create_timer(wait_time, false).timeout
 	screen_popup.visible = true
 	

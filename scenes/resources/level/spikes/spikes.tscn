@@ -71,7 +71,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dbw8a"]
-size = Vector2(14, 14)
+size = Vector2(13, 13)
 
 [node name="Spikes" type="Area2D" unique_id=177238991]
 z_index = -1

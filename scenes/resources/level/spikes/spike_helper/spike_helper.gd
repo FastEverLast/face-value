@@ -9,6 +9,7 @@ extends Area2D
 @export var lever : Area2D
 @export var start_lowered := false
 @export var lever_only := false
+@export var wait_before_start := 0.0
 
 var _continue := true
 var _busy := 0
@@ -42,6 +43,8 @@ func run_spikes():
 	
 	if stay_active and not GameState.active_spikes.has(_key()):
 		GameState.active_spikes.append(_key())
+		
+	await get_tree().create_timer(wait_before_start, false).timeout
 	
 	while _continue and is_inside_tree():
 		if is_instance_valid(_player) and (spikes.all(func(x): return is_instance_valid(x))):	# Check so that the game doesn't crash if you die

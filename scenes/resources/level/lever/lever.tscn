@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ccbtie048uac6" path="res://assets/sprites/lever/lever.png" id="1_swhon"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g04qb"]
+radius = 7.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sjr85"]
 atlas = ExtResource("1_swhon")

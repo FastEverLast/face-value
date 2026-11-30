@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://b7fty7x81sjcc"]
+
+[ext_resource type="Script" uid="uid://cictcjbt3gqo5" path="res://scenes/characters/player/statue_character/statue_character.gd" id="1_ut65h"]
+[ext_resource type="Texture2D" uid="uid://43qjrqfwajwo" path="res://assets/characters/player/statue/sprite/red_statue.png" id="2_ut65h"]
+[ext_resource type="AudioStream" uid="uid://bwlpk1el7e1vv" path="res://assets/audio/sfx/game/statue_pushing.wav" id="3_sgxnh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_alj2j"]
+size = Vector2(10, 7)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ighq5"]
+size = Vector2(20, 18)
+
+[node name="StatueRed" type="CharacterBody2D" unique_id=662923737]
+collision_layer = 128
+collision_mask = 387
+script = ExtResource("1_ut65h")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1292840101]
+texture = ExtResource("2_ut65h")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1668365768]
+position = Vector2(0, -5.5)
+shape = SubResource("RectangleShape2D_alj2j")
+
+[node name="Detection" type="Area2D" parent="." unique_id=162543268]
+
+[node name="DetectionShape" type="CollisionShape2D" parent="Detection" unique_id=233611170]
+position = Vector2(-0.5, -5)
+shape = SubResource("RectangleShape2D_ighq5")
+
+[node name="PushSound" type="AudioStreamPlayer" parent="." unique_id=1200053596]
+stream = ExtResource("3_sgxnh")
+bus = &"SFX"
+
+[connection signal="body_entered" from="Detection" to="." method="_on_detection_body_entered"]
+[connection signal="body_exited" from="Detection" to="." method="_on_detection_body_exited"]

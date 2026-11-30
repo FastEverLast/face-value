@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://uugps5whld8r"]
+
+[ext_resource type="Script" uid="uid://bvvo3dadm6w5h" path="res://scenes/resources/level/floor_button/floor_button.gd" id="1_0qvor"]
+[ext_resource type="Texture2D" uid="uid://ctgf74ggma5fw" path="res://assets/tilesets/tiles/animations/button_green.png" id="2_0qvor"]
+[ext_resource type="AudioStream" uid="uid://djwedoa3gekqn" path="res://assets/audio/sfx/game/floor_button.wav" id="3_utgjv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eu66n"]
+size = Vector2(14, 14)
+
+[node name="FloorButtonGreen" type="Area2D" unique_id=607420037]
+z_index = -1
+collision_layer = 32
+collision_mask = 129
+script = ExtResource("1_0qvor")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1003276377]
+texture = ExtResource("2_0qvor")
+hframes = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1707448839]
+visible = false
+shape = SubResource("RectangleShape2D_eu66n")
+
+[node name="PressSound" type="AudioStreamPlayer" parent="." unique_id=610514233]
+stream = ExtResource("3_utgjv")
+bus = &"SFX"
+
+[node name="ReleaseSound" type="AudioStreamPlayer" parent="." unique_id=407172447]
+stream = ExtResource("3_utgjv")
+volume_db = -6.0
+pitch_scale = 0.8
+bus = &"SFX"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

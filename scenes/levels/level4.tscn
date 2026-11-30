@@ -879,6 +879,10 @@ rotation = 1.5707964
 position = Vector2(344, 216)
 rotation = 1.5707964
 
+[node name="CameraPan2" parent="." index="70" unique_id=160278766 instance=ExtResource("28_ll01n")]
+position = Vector2(144, 840)
+one_shot = true
+
 [connection signal="activated" from="Lever" to="SpikesChaseCorner/SpikeHelper" method="_on_lever_activated"]
 [connection signal="deactivated" from="Lever" to="SpikesChaseCorner/SpikeHelper" method="_on_lever_deactivated"]
 [connection signal="activated" from="GuardPanel" to="Gates/Gate3" method="_on_floor_button_activated"]

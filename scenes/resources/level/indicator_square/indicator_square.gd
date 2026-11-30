@@ -4,10 +4,17 @@ extends Area2D
 @export var cross_texture : Texture2D
 @export var tick_texture : Texture2D
 @export var all_required := true
+@export var pan_to_show := true	# Turn off for a square that should just change without a pan
+@export var pan_speed := 220.0
+@export var zoom_out := 0.15
+@export var delay_before := 0.6	# Time to watch the lever flip before the camera leaves
+@export var hold_time := 1.2	# How long the camera stays on the square after it changes
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 var _state := {}
 var _done := false
+var _loaded := false	# False during the first frames, so levers restored after dying do not trigger a pan
+var _busy := false		# True while the pan is running
 
 func _ready() -> void:
 	for lever in levers:
@@ -15,6 +22,10 @@ func _ready() -> void:
 		lever.activated.connect(_on_changed.bind(lever, true))
 		lever.deactivated.connect(_on_changed.bind(lever, false))
 	_refresh(false)	# Set the first picture without the pop effect
+	
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_loaded = true
 	
 func _on_changed(lever : Area2D, on : bool) -> void:
 	_state[lever] = on

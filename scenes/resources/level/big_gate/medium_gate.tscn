@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://br4bxfboijq2m"]
+
+[ext_resource type="Texture2D" uid="uid://b3qjon202n1ni" path="res://assets/tilesets/tiles/animations/medium_gate.png" id="1_xfwns"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4gjfk"]
+size = Vector2(18.5, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4gjfk"]
+atlas = ExtResource("1_xfwns")
+region = Rect2(0, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uduwu"]
+atlas = ExtResource("1_xfwns")
+region = Rect2(80, 0, 80, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rvhmc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4gjfk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uduwu")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uduwu"]
+size = Vector2(28.5, 19)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f3kk5"]
+size = Vector2(28.5, 19)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1lf5x"]
+size = Vector2(94, 56.5)
+
+[node name="MediumGate" type="Node2D" unique_id=653222151]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1219984787]
+collision_layer = 2
+collision_mask = 0
+
+[node name="DoorShape" type="CollisionShape2D" parent="StaticBody2D" unique_id=1223356616]
+position = Vector2(0.75, 12)
+shape = SubResource("RectangleShape2D_4gjfk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="StaticBody2D" unique_id=1363647525]
+z_index = 1
+sprite_frames = SubResource("SpriteFrames_rvhmc")
+
+[node name="WallLeft" type="CollisionShape2D" parent="StaticBody2D" unique_id=703915678]
+position = Vector2(-24.75, 14)
+shape = SubResource("RectangleShape2D_uduwu")
+
+[node name="WallRight" type="CollisionShape2D" parent="StaticBody2D" unique_id=1851814289]
+position = Vector2(24.75, 14)
+shape = SubResource("RectangleShape2D_f3kk5")
+
+[node name="Trigger" type="Area2D" parent="." unique_id=925471356]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trigger" unique_id=57854039]
+position = Vector2(0, 9.75)
+shape = SubResource("RectangleShape2D_1lf5x")

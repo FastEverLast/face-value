@@ -536,6 +536,9 @@ position = Vector2(808, 40)
 position = Vector2(585, 25)
 text = "Nobody came with us. Nobody. If you see portraits of people you don't know, they aren't ours. Don't look at them."
 
+[node name="ScreenPopupInteract2" parent="." index="43" unique_id=209373981 instance=ExtResource("23_ida7w")]
+position = Vector2(119, -52)
+
 [connection signal="activated" from="FloorButton" to="Gate" method="_on_floor_button_activated"]
 [connection signal="activated" from="FloorButton" to="Gate2" method="_on_floor_button_activated"]
 [connection signal="released" from="FloorButton" to="Gate" method="_on_floor_button_released"]
@@ -549,6 +552,8 @@ text = "Nobody came with us. Nobody. If you see portraits of people you don't kn
 [connection signal="activated" from="GuardPanel" to="Gate" method="_on_floor_button_activated"]
 [connection signal="activated" from="GuardPanel" to="Gate2" method="_on_floor_button_activated"]
 [connection signal="body_exited" from="CameraPan" to="Guards/Guard" method="_on_camera_pan_body_exited"]
+[connection signal="tutorial_hide" from="Checkpoint" to="ScreenPopupInteract2" method="_on_lever_tutorial_hide"]
+[connection signal="tutorial_show" from="Checkpoint" to="ScreenPopupInteract2" method="_on_lever_tutorial_show"]
 [connection signal="body_exited" from="Spikes + Helper/CameraPan2" to="Guards/Guard" method="_on_camera_pan_body_exited"]
 [connection signal="activated" from="Lever" to="Spikes + Helper/SpikeHelper" method="_on_lever_activated"]
 [connection signal="activated" from="Lever" to="Spikes + Helper/SpikeHelper2" method="_on_lever_activated"]

@@ -5,7 +5,7 @@ extends Area2D
 @export var allow_wash_sounds := true
 
 @onready var animation := $AnimatedSprite2D
-@onready var wash_sfx := $AudioStreamPlayer2D
+@onready var wash_sfx := $AudioStreamPlayer
 
 var _inside := false
 

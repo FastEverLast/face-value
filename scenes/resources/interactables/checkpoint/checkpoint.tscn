@@ -3,6 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://6ppf2jwaunam" path="res://assets/sprites/checkpoint/checkpoint.png" id="1_qh8jq"]
 [ext_resource type="Script" uid="uid://dw7amhmc31dka" path="res://scenes/resources/interactables/checkpoint/checkpoint.gd" id="1_u5y6u"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eu66n"]
+size = Vector2(50, 56)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_u5y6u"]
 atlas = ExtResource("1_qh8jq")
 region = Rect2(0, 0, 16, 32)
@@ -47,6 +50,12 @@ collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_u5y6u")
 
+[node name="InteractArea" type="Area2D" parent="." unique_id=1209653489]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea" unique_id=274766410]
+shape = SubResource("RectangleShape2D_eu66n")
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=125831952]
 sprite_frames = SubResource("SpriteFrames_ojcq4")
 autoplay = "default"
@@ -55,3 +64,6 @@ frame_progress = 0.8839671
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1983468836]
 position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_76t2k")
+
+[connection signal="body_entered" from="InteractArea" to="." method="_on_interact_area_body_entered"]
+[connection signal="body_exited" from="InteractArea" to="." method="_on_interact_area_body_exited"]

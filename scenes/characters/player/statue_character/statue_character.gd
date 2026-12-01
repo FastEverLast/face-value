@@ -5,6 +5,7 @@ var _player : Node2D = null
 var _pushing := false
 var _ghost := false		# True while the player is still overlapping the new statue and can walk through it
 var _move_time := 0.0
+var _home := Vector2.ZERO
 
 @onready var push_sound : AudioStreamPlayer = $PushSound
 
@@ -14,6 +15,8 @@ const _loop_end := 1.0
 const _loop_start := 0.35
 
 func _ready() -> void:
+	_home = global_position
+	add_to_group("statue")
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING 	# Fixes issues so godot doesn't treat up and down differently from left and right
 														# i.e. the makes the statue have a constant speed in all directions
 	_player = get_tree().get_first_node_in_group("player")
@@ -68,3 +71,24 @@ func _on_detection_body_entered(body: Node2D) -> void:
 func _on_detection_body_exited(body: Node2D) -> void:
 	if body == _player:
 		_pushing = false
+
+func is_on_plate() -> bool:
+	for plate in get_tree().get_nodes_in_group("floor_button"):
+		if plate.holds(self):
+			return true
+	return false
+
+func reset_to_home() -> void:
+	global_position = _home
+	velocity = Vector2.ZERO
+	_move_time = 0.0
+	if push_sound.playing:
+		push_sound.stop()
+	if _player != null and _player.global_position.distance_to(_home) < 14.0:
+		_player.add_collision_exception_with(self)
+		add_collision_exception_with(_player)
+		_ghost = true
+	var sprite := get_node_or_null("Sprite2D")
+	if sprite != null:
+		sprite.modulate = Color(3.0, 3.0, 3.0)	# Bright flash so you see it happen
+		create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.3)

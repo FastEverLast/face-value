@@ -2,8 +2,10 @@ extends Area2D
 
 @export var flash_white := true
 @export var walk_in_speed := 40.0
+@export var allow_wash_sounds := true
 
 @onready var animation := $AnimatedSprite2D
+@onready var wash_sfx := $AudioStreamPlayer2D
 
 var _inside := false
 
@@ -65,6 +67,10 @@ func _wash_away(enemy: Node2D) -> void:
 		await walk.finished	# He is in the middle of the box now, then the dissolve starts
 		if not is_instance_valid(enemy):
 			return
+	
+	if allow_wash_sounds:
+		wash_sfx.stream = load("res://assets/audio/sfx/game/guard_death_by_blade.wav")
+		wash_sfx.play()
 	
 	var tween := create_tween().set_parallel()	# Everything below runs at the same time
 	

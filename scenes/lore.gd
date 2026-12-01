@@ -4,12 +4,10 @@ signal flash_requested(text)	# Tells the on screen label to show a line
 
 const FRAGMENT_LINES : Array[String] = [
 	"Four of us at the gate.",
-	"A cold handshake with ▒▒▒▒",
 	"A key that was never mine, turning anyway.",
 	"... You'll be waiting at the other side, right?",
 	"A hospital bill, folded small",
 	"There was a song. Now there is only the space between the notes.",
-	"▒▒▒▒ was right about me.",
 	"Stone hands. Warm. Then, not warm.",
 	"Boots on a stone floor. Not mine. Mine, now...",
 	"Laughter, small and quick. We're high up...",
@@ -27,7 +25,6 @@ const LEVEL_LINES : Array[String] = [
 	"One face, taken. Debtor unnamed. Balance unpaid.",
 	"The Mirror cracked. I set its shards in my floor. A borrowed face does not cross them.", # Level 1 -> 2 transition
 	"Three faces borrowed. Three lives paid",
-	"The treasure stolen is not the cause for my anger. Im angry for the faces that were given...",
 	"I will not chose for you. Come and stand were i can see you.",
 ]
 
@@ -35,7 +32,7 @@ const LEVEL_ORDER : Array[String] = [
 	"res://scenes/levels/tutorial_level.tscn",
 	"res://scenes/levels/level1.tscn",
 	"res://scenes/levels/level2.tscn",
-	"res://scenes/levels/level3.tscn",
+	"res://scenes/levels/level4.tscn",
 ]
 
 var fragments_found := 0

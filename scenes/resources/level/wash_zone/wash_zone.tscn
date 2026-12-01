@@ -116,3 +116,6 @@ frame_progress = 0.2451873
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1761948688]
 shape = SubResource("RectangleShape2D_eu66n")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=912592930]
+bus = &"SFX"

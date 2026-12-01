@@ -18,7 +18,11 @@ func _open() -> void:
 		return
 		
 	_is_open = true
+	if not is_inside_tree():
+		return
 	await get_tree().create_timer(0.4, false).timeout
+	if not is_inside_tree():
+		return
 	shape.set_deferred("disabled", true)
 		
 	sfx.play()	
@@ -32,10 +36,16 @@ func _close() -> void:
 		return
 	
 	_is_open = false
+	
+	if not is_inside_tree():
+		return
+		
 	await get_tree().create_timer(0.4, false).timeout
+	if not is_inside_tree():
+		return
 	shape.set_deferred("disabled", false)
 		
-	sfx.play()	
+	sfx.play()
 	animation.play("close")
 	await animation.animation_finished
 

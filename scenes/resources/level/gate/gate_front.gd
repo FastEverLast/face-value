@@ -41,8 +41,6 @@ func _close() -> void:
 	animation.play("close")
 	await animation.animation_finished
 	
-	
-	
 
 func _on_floor_button_activated() -> void:
 	_pressed += 1

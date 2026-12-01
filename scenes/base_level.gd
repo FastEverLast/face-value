@@ -16,3 +16,7 @@ func _ready() -> void:
 			var cam : Camera2D = player.get_node_or_null("Camera2D")
 			if cam != null:
 				cam.reset_smoothing()
+
+
+func _on_floor_button_released() -> void:
+	pass # Replace with function body.

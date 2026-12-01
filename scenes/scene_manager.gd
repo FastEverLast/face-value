@@ -10,7 +10,9 @@ var busy := false
 var catching := false
 var _typed_chars := 0
 var just_died := false
+var card_active := false	# True while the memory card is on screen
 
+const MEMORY_CARD := preload("res://scenes/ui/memory_card/memory_card.tscn")
 
 func _on_memory_empty():
 	if busy:
@@ -101,3 +103,25 @@ func caught():
 func go_to_main_menu():
 	GameState.reset()
 	change_level("res://scenes/ui/menu/main_menu.tscn")
+
+func memory_out() -> void:
+	if card_active or busy:
+		return
+	card_active = true
+	busy = true	# Blocks other level changes while the card is up
+	
+	var card := MEMORY_CARD.instantiate()
+	add_child(card)
+	get_tree().paused = true
+	await card.fade_in()
+	
+	GameState.reset()	# Memory back to 5, levers, killed guards and so on cleared, before the level loads
+	get_tree().change_scene_to_file(GameState.checkpoint_level)	# Swap the level behind the black
+	await get_tree().process_frame	# Give the new level time to load
+	await get_tree().process_frame
+	
+	await card.fade_out()
+	get_tree().paused = false
+	card.queue_free()
+	card_active = false
+	busy = false

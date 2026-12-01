@@ -5,6 +5,7 @@ extends Node2D
 @export var is_medium := false
 @export var needed := 0
 @export var connected_levers : Array[Node2D]
+@export var normal := false
 @onready var player : Node2D = get_tree().get_first_node_in_group("player")
 @onready var body_collision: CollisionShape2D = $StaticBody2D/DoorShape
 @onready var sprite: AnimatedSprite2D = $StaticBody2D/AnimatedSprite2D
@@ -30,20 +31,23 @@ func _process(_delta: float) -> void:
 		z_index = -1
 	else:
 		z_index = 1
+		
 
 func _on_trigger_body_entered(body: Node2D) -> void:
 	if is_medium == false:
 		if GameState.current_form == GameState.Form.GUARD:
 			_open()
 	elif is_medium:
-		for l in connected_levers:
-			if l._current_state:
-				counter += 1
-		
-		if counter == needed:
-			_open()
-		else:
-			counter = 0	
+		if normal == false:
+			for l in connected_levers:
+				if l._current_state:
+					counter += 1
+			
+			if counter == needed:
+				_open()
+			else:
+				counter = 0	
+			
 		
 			
 	if not body.is_in_group("player"):
@@ -53,7 +57,7 @@ func _on_trigger_body_entered(body: Node2D) -> void:
 		return
 	_told = true
 	var box : Node = get_tree().get_first_node_in_group("textbox")
-	if box != null:
+	if box != null and (normal == false):
 		box.show_text(message)
 
 func _on_form_changed(form) -> void:
@@ -72,3 +76,17 @@ func _open() -> void:
 	_is_open = true
 	body_collision.set_deferred("disabled", true)
 	sprite.frame = 1
+
+func _close() -> void:
+	_is_open = false
+	body_collision.set_deferred("disabled", false)
+	sprite.frame = 0
+
+func _on_lever_activated() -> void:
+	if normal:
+		_open()
+
+
+func _on_lever_deactivated() -> void:
+	if normal:
+		_close()

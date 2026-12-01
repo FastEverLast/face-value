@@ -7,6 +7,7 @@ class_name SheetSprite
 @export var has_idle_rows := false	# True: rows 1 to 4 are idle, rows 5 to 8 are walk
 @export var walk_frames := 0	# 0 = use every column, otherwise only this many frames per row
 @export var idle_frames := 0	# Same, for idle rows
+@export var walk_frames_per_row : PackedInt32Array = []
 @export var fps := 8.0	# Animation speed
 @export var auto_drive := true	# True: this script picks idle or walk by itself (guards).
 @export var move_threshold := 5.0	# Speed above which he counts as walking
@@ -29,7 +30,7 @@ func _build() -> void:
 			_add_row(frames, "idle_" + d, row, idle_frames)
 			row += 1
 	for d in directions:
-		_add_row(frames, "walk_" + d, row, walk_frames)
+		_add_row(frames, "walk_" + d, row, _walk_count(directions.find(d)))
 		row += 1
 	if not has_idle_rows:
 		for d in directions:	# Idle is the first frame of the walk row
@@ -77,3 +78,8 @@ func _process(_delta : float) -> void:
 	var anim := ("walk_" if moving else "idle_") + _facing
 	if animation != anim and sprite_frames.has_animation(anim):
 		play(anim)
+
+func _walk_count(i : int) -> int:
+	if i >= 0 and i < walk_frames_per_row.size():
+		return walk_frames_per_row[i]
+	return walk_frames

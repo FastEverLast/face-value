@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://i7464udb7lrv"]
+
+[ext_resource type="Script" uid="uid://b16wn1poktgp0" path="res://scenes/resources/interactables/screen_popup/lever_text.gd" id="1_4a6i3"]
+[ext_resource type="FontFile" uid="uid://c6ou6hvi7o73f" path="res://assets/font/comic-8.ttf" id="1_gfamy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4a6i3"]
+size = Vector2(35, 35)
+
+[node name="LeverText" type="Area2D" unique_id=414382355]
+script = ExtResource("1_4a6i3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1889754518]
+shape = SubResource("RectangleShape2D_4a6i3")
+
+[node name="Label" type="Label" parent="." unique_id=1946076399]
+offset_left = -33.0
+offset_top = -24.0
+offset_right = 102.0
+offset_bottom = -1.0
+scale = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("1_gfamy")
+theme_override_font_sizes/font_size = 12
+text = "This lever resets all statues"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

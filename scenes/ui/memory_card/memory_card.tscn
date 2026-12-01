@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://c6harrb58fqau"]
+
+[ext_resource type="Script" uid="uid://b2sw1w3m4xfud" path="res://scenes/ui/memory_card/memory_card.gd" id="1_gvj5a"]
+[ext_resource type="FontFile" uid="uid://c6ou6hvi7o73f" path="res://assets/font/comic-8.ttf" id="1_kgfwa"]
+
+[node name="MemoryCard" type="CanvasLayer" unique_id=1978063644]
+process_mode = 3
+layer = 100
+script = ExtResource("1_gvj5a")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1723464532]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Message" type="Label" parent="." unique_id=2068283179]
+custom_minimum_size = Vector2(520, 80)
+offset_left = 60.0
+offset_top = 230.0
+offset_right = 580.0
+offset_bottom = 310.0
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("1_kgfwa")
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3

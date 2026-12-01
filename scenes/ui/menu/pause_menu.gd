@@ -21,6 +21,8 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if SceneManager.card_active:
+		return
 	if event.is_action_pressed(&"pause"):
 		_toggle(not _open)
 

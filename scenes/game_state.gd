@@ -35,8 +35,7 @@ func change_memory(amount):
 	memory_changed.emit(memory)
 	if memory == 0:
 		spawn_at_checkpoint = true
-		SceneManager.change_level(checkpoint_level)
-		reset()
+		SceneManager.memory_out()
 
 func save_checkpoint(level: String, pos: Vector2) -> void:
 	checkpoint_level = level

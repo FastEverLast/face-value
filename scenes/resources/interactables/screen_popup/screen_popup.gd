@@ -3,6 +3,7 @@ extends Node2D
 @onready var ShiftButton := $Shift if has_node("Shift") else $Interact
 @onready var screen_popup: Node2D = $"."
 @onready var _player : Node2D
+@onready var lever_text: Node2D = $"."
 
 @export var shift_enabled := true
 @export var e_enabled := false
@@ -19,6 +20,7 @@ const wait_time := 0.45
 func _ready() -> void:
 	_player = get_tree().get_first_node_in_group("player")
 	screen_popup.visible = false
+	lever_text.visible = false
 
 func _unhandled_input(event: InputEvent) -> void:
 	if shift_enabled:
@@ -95,7 +97,6 @@ func _on_guard_panel_tutorial_hide() -> void:
 	screen_popup.visible = false
 	
 	
-	
 func _on_lever_tutorial_show() -> void:
 	_top = false
 	_left = false
@@ -110,9 +111,14 @@ func _on_lever_tutorial_show() -> void:
 	
 
 func _on_lever_tutorial_hide() -> void:
-	_shifted = true									
+	_shifted = true
 	screen_popup.visible = false
 
+func _on_lever_text_show() -> void:
+	lever_text.visible = true
+
+func _on_lever_text_hide() -> void:
+	lever_text.visible = false
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:

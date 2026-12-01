@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://dgahsqmapbsp2"]
 
 [ext_resource type="Script" uid="uid://bghfqc0gxg8bh" path="res://scenes/characters/enemies/hound_enemy/hound_enemy.gd" id="1_k4qkl"]
-[ext_resource type="Texture2D" uid="uid://dyisnxw658ugx" path="res://assets/characters/player/default/sprite/Down/Base_run_down_1.png" id="2_p6y38"]
+[ext_resource type="Script" uid="uid://cbvp4frp22is0" path="res://scenes/characters/sheet_sprite/sheet_sprite.gd" id="2_ia3mf"]
+[ext_resource type="Texture2D" uid="uid://ckj6vxurxpngy" path="res://assets/characters/enemies/hound.png" id="3_f50wd"]
 [ext_resource type="AudioStream" uid="uid://dfvf6mf7dr61e" path="res://assets/audio/sfx/game/footsteps_guard.wav" id="3_ib4vc"]
 [ext_resource type="PackedScene" uid="uid://dio74gecan1w3" path="res://scenes/ui/speech_bubble/speech_bubble.tscn" id="4_ia3mf"]
 
@@ -16,10 +17,13 @@ motion_mode = 1
 script = ExtResource("1_k4qkl")
 chase_speed = 80.0
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1022339886]
-modulate = Color(1, 0.5019608, 0.5019608, 1)
-texture = ExtResource("2_p6y38")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1518059159]
 offset = Vector2(0, -8)
+script = ExtResource("2_ia3mf")
+sheet = ExtResource("3_f50wd")
+frame_size = Vector2i(21, 32)
+directions = ["down", "up", "right", "left"]
+fps = 7.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1261029963]
 position = Vector2(1, -3)

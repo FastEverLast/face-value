@@ -10,6 +10,9 @@ func _ready() -> void:
 	v_box_container.visible = true
 	options.visible = false
 	options.modulate.a = 0.0
+	
+	if OS.has_feature("web"):
+		$VBoxContainer/Quit.hide()
 
 func _on_start_game_pressed() -> void:
 	GameState.reset()
@@ -23,7 +26,6 @@ func _on_options_pressed() -> void:
 
 
 func _on_quit_pressed() -> void:
-
 	get_tree().quit()
 
 

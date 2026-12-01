@@ -17,6 +17,8 @@ func _ready() -> void:
 			if cam != null:
 				cam.reset_smoothing()
 
-
-func _on_floor_button_released() -> void:
-	pass # Replace with function body.
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed \
+			and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED \
+			and not get_tree().paused and not GameState.wheel_open:
+		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)

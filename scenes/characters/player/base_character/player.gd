@@ -13,6 +13,7 @@ extends CharacterBody2D
 @onready var camera: Camera2D = $Camera2D
 @onready var statue_instance = preload("res://scenes/characters/player/statue_character/statue_character.tscn")
 @onready var cat_sprite: AnimatedSprite2D = $CatForm
+@onready var guard_sprite: AnimatedSprite2D = $GuardForm
 @onready var active_sprite = $AnimatedSprite2D
 @onready var footsteps : AudioStreamPlayer = $Footsteps_base
 @onready var _sprite_scale := sprite.scale
@@ -63,6 +64,8 @@ func _squash():
 func _change_animation(form) -> void:
 	if form == GameState.Form.CAT:
 		active_sprite = cat_sprite
+	elif form == GameState.Form.GUARD:
+		active_sprite = guard_sprite
 	else:
 		active_sprite = sprite
 	
@@ -95,7 +98,7 @@ func _on_form_changed(form):
 		GameState.Form.BASE:
 			sprite.modulate = Color.WHITE
 		GameState.Form.GUARD:
-			sprite.modulate = Color.BLUE
+			pass
 		GameState.Form.CAT:
 			pass
 		GameState.Form.STATUE:
@@ -141,8 +144,9 @@ func _physics_process(_delta: float) -> void:
 
 func _refresh_visibility() -> void:
 	var hidden_in_hole := GameState.hidden_count > 0
-	sprite.visible = GameState.current_form != GameState.Form.CAT and not hidden_in_hole
+	sprite.visible = (GameState.current_form != GameState.Form.CAT and GameState.current_form != GameState.Form.GUARD) and not hidden_in_hole
 	cat_sprite.visible = GameState.current_form == GameState.Form.CAT and not hidden_in_hole
+	guard_sprite.visible = GameState.current_form == GameState.Form.GUARD and not hidden_in_hole
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("form_base"):
@@ -154,7 +158,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("form_statue"):
 		GameState.shift_to(GameState.Form.STATUE)
 
-	if event.is_action_pressed("debug_reset"):
+	if event.is_action_pressed("debug_reset") and OS.is_debug_build():
 		SceneManager.restart_level()
 
 func _handle_footsteps(delta) -> void:

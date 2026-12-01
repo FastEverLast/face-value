@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dij54u3ixb7vq"]
 
 [ext_resource type="Script" uid="uid://co3o6d03q2kvu" path="res://scenes/resources/level/hiding_spot/hiding_spot.gd" id="1_1um11"]
-[ext_resource type="Texture2D" uid="uid://dl8f7jbf6ifbu" path="res://assets/tilesets/tiles/animations/hiding_hole.png" id="2_7y4xl"]
+[ext_resource type="Texture2D" uid="uid://b233bufvltxk6" path="res://assets/tilesets/tiles/animations/hiding_hole.png" id="2_7y4xl"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0hhof"]
 atlas = ExtResource("2_7y4xl")
@@ -40,7 +40,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eu66n"]
-size = Vector2(16, 16)
+size = Vector2(16, 19)
 
 [node name="HidingSpot" type="Area2D" unique_id=45458896]
 collision_layer = 64
@@ -52,6 +52,7 @@ sprite_frames = SubResource("SpriteFrames_eu66n")
 animation = &"hide"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1570732388]
+position = Vector2(0, 1.5)
 shape = SubResource("RectangleShape2D_eu66n")
 
 [connection signal="body_entered" from="." to="." method="_on_enter"]

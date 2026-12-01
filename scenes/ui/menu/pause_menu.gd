@@ -17,6 +17,9 @@ func _ready() -> void:
 	for child in v_box_container.get_children():
 		if child is AnimatedButton:
 			_buttons.append(child)
+	
+	if OS.has_feature("web"):
+		v_box_container.get_node("QuitToDesktop").hide()
 	_reset()
 
 

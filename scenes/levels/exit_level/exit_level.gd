@@ -1,11 +1,13 @@
 extends Area2D
+class_name ExitLevel
 
 @export_file("*.tscn") var next_level : String
 @export var direction_in : Vector2
 @export var locked := false
 @export var min_memory : int
-@onready var sprite : Sprite2D = $Sprite2D
 @export var spaces_between := 23
+@export var spawn_offset := Vector2(12, 3)
+@onready var sprite : Sprite2D = $Sprite2D
 
 var _player : Node2D = null
 var walk_direction : Vector2
@@ -79,3 +81,6 @@ func unlock():
 func lock():
 	locked = true
 	_update_look()
+
+func get_spawn_position() -> Vector2:
+	return global_position + Vector2(-direction_in.x * spawn_offset.x, spawn_offset.y)

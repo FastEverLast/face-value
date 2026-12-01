@@ -16,6 +16,7 @@ extends Area2D
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var sfx := $AudioStreamPlayer
 
+signal attack
 
 var _state := {}
 var _done := false
@@ -39,6 +40,16 @@ func _on_changed(lever : Area2D, on : bool) -> void:
 	
 func _on_lever_trap_activated() -> void:
 	_refresh(_loaded, true)
+	
+	if not is_inside_tree():	
+		return
+	
+	await get_tree().create_timer(6.7).timeout
+	
+	if not is_inside_tree():	
+		return
+	
+	attack.emit()
 
 func _refresh(animate : bool, wrong := false) -> void:
 	var done := false
@@ -48,6 +59,8 @@ func _refresh(animate : bool, wrong := false) -> void:
 				done = _state.values().all(func(v): return v)
 			else:
 				done = _state.values().any(func(v): return v)
+				
+	
 	
 	if animate and pan_to_show and (wrong or done != _done) and not _busy:
 		_done = done
@@ -63,6 +76,7 @@ func _refresh(animate : bool, wrong := false) -> void:
 		scale = Vector2(1.4, 1.4)
 		create_tween().tween_property(self, "scale", Vector2.ONE, 0.2).set_ease(Tween.EASE_OUT)
 	_done = done
+	
 
 func _set_look(done : bool) -> void:
 	sprite.frame = 1 if done else 2	# 1 = tick, 2 = cross

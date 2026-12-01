@@ -25,6 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://dhpa2dxmhqk30" path="res://assets/characters/player/default/sprite/Up/Base_run_up_4.png" id="23_iwuka"]
 [ext_resource type="Texture2D" uid="uid://bgdbwwgpf5swl" path="res://assets/characters/player/default/sprite/Up/Base_run_up_5.png" id="24_hyqqp"]
 [ext_resource type="Texture2D" uid="uid://ccvttmlprxj7d" path="res://assets/characters/player/default/sprite/Up/Base_run_up_6.png" id="25_ds1xl"]
+[ext_resource type="Script" uid="uid://cbvp4frp22is0" path="res://scenes/characters/sheet_sprite/sheet_sprite.gd" id="26_5ol72"]
 [ext_resource type="SpriteFrames" uid="uid://ddak614qttx86" path="res://assets/characters/player/cat/animations/cat.tres" id="26_kkree"]
 [ext_resource type="AudioStream" uid="uid://ddnvmx2m8we2s" path="res://assets/audio/sfx/game/footsteps_coarse.wav" id="27_037os"]
 [ext_resource type="AudioStream" uid="uid://cbagebe6f8ft3" path="res://assets/audio/sfx/game/whoosh.mp3" id="28_bythr"]
@@ -175,6 +176,8 @@ texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_eu66n")
 animation = &"idle_up"
 offset = Vector2(0, -8)
+script = ExtResource("26_5ol72")
+auto_drive = false
 metadata/_tc_offline_added = true
 metadata/_tc_uuid = "2769081558587208308"
 
@@ -194,9 +197,9 @@ metadata/_tc_offline_added = true
 position = Vector2(0, -7)
 scale = Vector2(0.15, 0.15)
 sprite_frames = ExtResource("26_kkree")
-animation = &"walk_down"
-frame = 2
-frame_progress = 0.6719331
+animation = &"idle_up"
+script = ExtResource("26_5ol72")
+auto_drive = false
 
 [node name="Footsteps_base" type="AudioStreamPlayer" parent="." unique_id=2030906858]
 stream = ExtResource("27_037os")

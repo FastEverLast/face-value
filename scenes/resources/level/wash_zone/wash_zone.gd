@@ -1,12 +1,15 @@
 extends Area2D
 
 @export var flash_white := true
+@export var walk_in_speed := 40.0
+
 @onready var animation := $AnimatedSprite2D
 
 var _inside := false
 
 func _ready() -> void:
 	set_collision_mask_value(3, true)
+	set_collision_mask_value(8, true)
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	GameState.form_changed.connect(_on_form_changed)
@@ -14,7 +17,10 @@ func _ready() -> void:
 	add_to_group("activated")
 	
 func _on_body_entered(body):
-	if body.is_in_group("enemy") and not body.is_in_group("hound"):
+	if body is Statue:
+		_wash_away(body)
+		return
+	if body.is_in_group("enemy"):
 		_wash_away(body)
 		return
 	if not body.is_in_group("player"):
@@ -50,6 +56,16 @@ func _wash_away(enemy: Node2D) -> void:
 		enemy.hide()
 		return
 	
+	var to_center : Vector2 = global_position - enemy.global_position
+	if to_center.length() > 1.0:
+		if sprite.has_method("walk_toward"):
+			sprite.walk_toward(to_center)
+		var walk = create_tween()
+		walk.tween_property(enemy, "global_position", global_position, to_center.length() / walk_in_speed)
+		await walk.finished	# He is in the middle of the box now, then the dissolve starts
+		if not is_instance_valid(enemy):
+			return
+	
 	var tween := create_tween().set_parallel()	# Everything below runs at the same time
 	
 	if flash_white:
@@ -59,7 +75,10 @@ func _wash_away(enemy: Node2D) -> void:
 	tween.tween_property(sprite, "modulate:a", 0.0, 0.45).set_delay(0.15)	# Fades out
 	await tween.finished
 	if is_instance_valid(enemy):
-		enemy.hide()	# He stays in the level, switched off and hidden
+		if enemy is Statue:
+			enemy.queue_free()	# A statue is gone for good, which also releases any button it was holding
+		else:
+			enemy.hide()	# He stays in the level, switched off and hidden
 
 func activated_func() -> void:
 	animation.animation = "activated"

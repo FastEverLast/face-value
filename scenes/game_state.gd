@@ -27,6 +27,9 @@ enum Form { BASE, GUARD, CAT, STATUE }
 signal memory_changed(new_value)
 signal form_changed(new_form)
 
+func _ready() -> void:
+	load_checkpoint()
+
 func change_memory(amount):
 	memory = clampi(memory + amount, 0, MAX_MEMORY)
 	memory_changed.emit(memory)

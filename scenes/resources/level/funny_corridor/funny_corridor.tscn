@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dx35vxrgvkfsv"]
 
 [ext_resource type="Texture2D" uid="uid://jv5y00o1ynw2" path="res://assets/tilesets/tiles/sprites/funnycorridor.png" id="1_4lfn3"]
+[ext_resource type="Script" uid="uid://bcr88cbou8kna" path="res://scenes/resources/level/funny_corridor/funny_corridor.gd" id="1_w0mqs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6tetu"]
 size = Vector2(16, 64)
@@ -9,6 +10,7 @@ size = Vector2(16, 64)
 z_index = 2
 collision_layer = 1024
 collision_mask = 1024
+script = ExtResource("1_w0mqs")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=50949163]
 texture = ExtResource("1_4lfn3")

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://drk4ukekf0bn6"]
 
 [ext_resource type="Script" uid="uid://bvlp2olvmkqc1" path="res://scenes/characters/enemies/guard_enemy/guard_enemy.gd" id="1_3ptlu"]
-[ext_resource type="Texture2D" uid="uid://dyisnxw658ugx" path="res://assets/characters/player/default/sprite/Down/Base_run_down_1.png" id="1_s4gqi"]
+[ext_resource type="Script" uid="uid://cbvp4frp22is0" path="res://scenes/characters/sheet_sprite/sheet_sprite.gd" id="2_n5u0i"]
 [ext_resource type="AudioStream" uid="uid://dfvf6mf7dr61e" path="res://assets/audio/sfx/game/footsteps_guard.wav" id="3_qxpml"]
 [ext_resource type="Shader" uid="uid://cvsth6nn3fv4o" path="res://scenes/characters/enemies/guard_enemy/flashlight.gdshader" id="4_s3ds3"]
 [ext_resource type="Texture2D" uid="uid://diengjja86ugv" path="res://assets/sprites/flashlight/flashlight_beam.png" id="4_v5d4m"]
@@ -24,10 +24,10 @@ motion_mode = 1
 script = ExtResource("1_3ptlu")
 chase_speed = 80.0
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1022339886]
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=303877034]
 modulate = Color(1, 0.5019608, 0.5019608, 1)
-texture = ExtResource("1_s4gqi")
 offset = Vector2(0, -8)
+script = ExtResource("2_n5u0i")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1261029963]
 position = Vector2(0.5, -5)

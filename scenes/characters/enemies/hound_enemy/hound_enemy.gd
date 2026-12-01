@@ -36,6 +36,7 @@ var _last_seen : Vector2 = Vector2.ZERO		# Last position the hound saw the playe
 var _caught := false
 var _step_timer := 0.0
 var _step_count := 0
+var _prev_pos := Vector2.ZERO
 var start_patrol := true
 var talking := false	# True while he is in conversation, which means that he cannot move
 var look_target : Node2D = null
@@ -44,6 +45,7 @@ var _trail : Array[Vector2] = []	# Breadcrumbs of where the player walked, the h
 var _detour : Array[Vector2] =[]
 var _detour_time := 0.0
 var _stuck_time := 0.0
+
 
 func _ready() -> void:
 	set_collision_mask_value(9, false)
@@ -115,10 +117,15 @@ func _move_toward(target: Vector2, speed: float) -> void:
 			_stuck_time = 0.0
 
 				
-func _hound_sfx(delta) -> void:	
+func _hound_sfx(delta) -> void:
+	var moved := global_position.distance_to(_prev_pos) > 0.5	# Did he really change place since last frame?
+	_prev_pos = global_position
 	if _state == State.ALERT:
 		if (footsteps.playing == false):
 			if get_real_velocity().length() < 5.0:
+				_step_timer = 0.0
+				return
+			if not moved:	# He is stuck against a wall, the player or another hound, so no step sound
 				_step_timer = 0.0
 				return
 				
@@ -140,6 +147,9 @@ func _hound_sfx(delta) -> void:
 				footsteps.play(start)	
 				await get_tree().create_timer(step_length).timeout
 				footsteps.stop()
+	
+	elif footsteps.playing:	# He is not chasing any more: never leave a step sound running
+		footsteps.stop()
 		
 func _set_state(new_state):		# Changes the hounds "mood"
 	_trail.clear()				# A new mood starts with no trail

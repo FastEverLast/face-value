@@ -106,7 +106,7 @@ size = Vector2(16, 16)
 
 [node name="WashZone" type="Area2D" unique_id=384680208]
 collision_layer = 0
-collision_mask = 5
+collision_mask = 133
 script = ExtResource("1_qih8w")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1938800474 groups=["wash_grill"]]

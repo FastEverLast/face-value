@@ -16,6 +16,8 @@ enum State { PATROL, SUSPICIOUS, ALERT, TALKING }
 @export var patrol_offsets_high : Array[Vector2] = [Vector2(96, 0)]
 @export var comedic_timing := false
 @export var stay_dead := false
+@export var invis := false
+@export var collector_talking := false
 
 @onready var vision : Node2D = $Vision			# We rotate this to turn the guards view
 @onready var los : RayCast2D = $LineOfSight		# Line of sight
@@ -30,6 +32,7 @@ enum State { PATROL, SUSPICIOUS, ALERT, TALKING }
 @onready var patrol_left : RayCast2D = $Patrol_Left
 @onready var patrol_right : RayCast2D = $Patrol_Right
 @onready var prev_pos : Vector2
+@onready var sprites := $Sprite2D
 
 var _state: int = State.PATROL
 var _points : Array[Vector2]		# The different places the guard is going to stop at
@@ -55,8 +58,16 @@ const SUS_COLOR := Color(1.0, 0.55, 0.0, 0.40)
 const ALERT_COLOR := Color(1.0, 0.1, 0.1, 0.45)
 const CONE_STEPS := 4
 const CAPTAIN_SHEET := preload("res://assets/characters/enemies/capitan_animations.png")
+signal collector_taking
 
 func _ready() -> void:
+	if collector_taking:
+		collector_taking.emit()
+	if invis:
+		cone_visual.visible = false
+		vision.visible = false
+		alert_label.visible = false
+		sprites.visible = false
 	_points = [global_position]	# The array is populated, with the current position as the first stop, and the current pos
 								# plus the offset specified above as the second position 
 	for offset in patrol_offsets:

@@ -19,6 +19,8 @@ extends Area2D
 @export var funny_surprise := false
 @export var corridor : Node2D
 @export var automatic_move_speed := 50.0
+@export var after_wait_time := 0.0
+@export var pan_from := Vector2.ZERO
 
 var _playing := false
 var _player : Node2D = null
@@ -68,6 +70,8 @@ func _on_body_entered(body : Node2D) -> void:
 	
 	_playing = true
 	GameState.reading = true
+	
+	await get_tree().create_timer(after_wait_time, false).timeout
 	
 	for i in speakers:
 		i.start_talking() # Stop the guard from walking.

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://tvktkgnktpps" path="res://scenes/ui/speech_bubble/speech_bubble.gd" id="1_jibl7"]
 [ext_resource type="FontFile" uid="uid://c6ou6hvi7o73f" path="res://assets/font/comic-8.ttf" id="2_jibl7"]
+[ext_resource type="AudioStream" uid="uid://bgfnpia0ca5qy" path="res://assets/audio/sfx/ui/guard_speaking.wav" id="3_lwmgc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eu66n"]
 content_margin_left = 8.0
@@ -35,4 +36,5 @@ theme_override_font_sizes/font_size = 12
 autowrap_mode = 3
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=898037069]
+stream = ExtResource("3_lwmgc")
 bus = &"SFX"

@@ -10,6 +10,7 @@ extends Node2D
 
 func _ready() -> void:
 	panel.visible = false
+	speaking.stream = load("res://assets/audio/sfx/ui/guard_speaking.wav")
 	
 func say(text : String) -> void:
 	label.text = text
@@ -23,7 +24,6 @@ func say(text : String) -> void:
 		label.visible_characters = i + 1
 		if i % 2 == 0:
 			speaking.volume_db = 3.0
-			speaking.stream = load("res://assets/audio/sfx/ui/guard_speaking.wav")
 			speaking.play(0)
 		await get_tree().create_timer(char_delay, false).timeout
 		speaking.stop()
@@ -37,3 +37,7 @@ func _process(_delta: float) -> void:
 	
 	if cam != null:
 		scale = Vector2.ONE / cam.zoom
+
+
+func _on_guard_collector_taking() -> void:
+	speaking.stream = load("res://assets/audio/sfx/ui/ominiouschatter.wav")

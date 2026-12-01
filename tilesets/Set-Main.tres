@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://cycdame7becke" path="res://assets/tilesets/sets/Set-Floors.png" id="5_fgk76"]
 [ext_resource type="Texture2D" uid="uid://b07enf6hy08im" path="res://assets/tilesets/tiles/sprites/gate.png" id="5_rd5e1"]
 [ext_resource type="Texture2D" uid="uid://c7gyd37semurb" path="res://assets/tilesets/tiles/sprites/staircase.png" id="7_tm5bv"]
+[ext_resource type="Texture2D" uid="uid://dhwj10wffxemv" path="res://assets/characters/other/collector/he.png" id="9_fs6kj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6su7b"]
 resource_name = "Base"
@@ -892,6 +893,49 @@ texture = ExtResource("7_tm5bv")
 1:3/0 = 0
 2:3/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2bw5w"]
+texture = ExtResource("9_fs6kj")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+0:7/0 = 0
+1:7/0 = 0
+2:7/0 = 0
+3:7/0 = 0
+4:0/0 = 0
+4:1/0 = 0
+4:2/0 = 0
+4:3/0 = 0
+4:4/0 = 0
+4:5/0 = 0
+4:6/0 = 0
+4:7/0 = 0
+
 [resource]
 physics_layer_0/collision_layer = 2
 physics_layer_0/collision_mask = 0
@@ -903,3 +947,4 @@ sources/6 = SubResource("TileSetAtlasSource_rd5e1")
 sources/5 = SubResource("TileSetAtlasSource_e3rpq")
 sources/7 = SubResource("TileSetAtlasSource_fgk76")
 sources/4 = SubResource("TileSetAtlasSource_fs6kj")
+sources/8 = SubResource("TileSetAtlasSource_2bw5w")

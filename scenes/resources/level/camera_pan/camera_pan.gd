@@ -8,6 +8,9 @@ enum Dir{UP, DOWN, LEFT, RIGHT}
 @export var zoom_out := 0.1
 @export var hold_time := 2.2
 @export var one_shot := false
+@export var wait_before_pan := 0.0
+@export var after_pan : Vector2 = Vector2.ZERO
+@export var after_hold_time := 2.0
 
 static var _tween : Tween
 static var _pan_id := 0
@@ -27,6 +30,8 @@ func _on_body_entered(body):
 		if GameState.used_pans.has(key):
 			return
 		GameState.used_pans.append(key)
+		
+	await get_tree().create_timer(wait_before_pan).timeout
 	_my_pan = true
 	
 	_pan(_offset_for_direction(), -zoom_out)
@@ -36,7 +41,17 @@ func _on_body_entered(body):
 	await get_tree().create_timer(hold_time, false).timeout
 	if id != _pan_id:
 		return
+	if after_pan == Vector2.ZERO:
+		_pan(Vector2.ZERO, 0.0)
+		return
+
+	_pan(after_pan, 0.0)
+	id = _pan_id
+	await get_tree().create_timer(after_hold_time, false).timeout
+	if id != _pan_id:
+		return
 	_pan(Vector2.ZERO, 0.0)
+
 
 func _on_body_exited(body):
 	if not body.is_in_group("player"):

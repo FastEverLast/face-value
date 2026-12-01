@@ -10,6 +10,9 @@ extends Area2D
 @export var delay_before := 0.6	# Time to watch the lever flip before the camera leaves
 @export var hold_time := 1.2	# How long the camera stays on the square after it changes
 @export var wrong_pan_speed := 600.0
+@export var fast_travel_target : Node2D
+@export var arrival_pause := 0.6	# How long you see the player waiting before you get control
+
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var sfx := $AudioStreamPlayer
 
@@ -79,7 +82,7 @@ func _show_with_camera(done : bool, wrong := false) -> void:
 	
 	var target : Vector2 = global_position - cam.get_parent().global_position	# Offset that centres the camera on this square
 	var half : Vector2 = get_viewport_rect().size / cam.zoom * 0.5
-	if absf(target.x) < half.x * 0.7 and absf(target.y) < half.y * 0.7:	# Already on screen, no pan needed
+	if absf(target.x) < half.x * 0.7 and absf(target.y) < half.y * 0.7 and fast_travel_target == null:	# Already on screen, no pan needed (but fast travel still runs)
 		_set_look(done)
 		GameState.reading = false
 		_busy = false
@@ -119,11 +122,22 @@ func _show_with_camera(done : bool, wrong := false) -> void:
 		await back.finished
 	
 	else:
+		if fast_travel_target != null and done:
+			var player: Node2D = cam.get_parent()
+			var jump : Vector2 = player.global_position - fast_travel_target.global_position
+			player.global_position = fast_travel_target.global_position
+			cam.offset += jump
+			cam.reset_smoothing()
+			travel = clampf(cam.offset.length() / pan_speed, 0.7, 2.5)
+		
 		var back := create_tween()
 		back.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		back.tween_property(cam, "offset", Vector2.ZERO, travel)
 		back.parallel().tween_property(cam, "zoom", base, travel)
 		await back.finished
+		
+		if fast_travel_target != null and done:
+			await get_tree().create_timer(arrival_pause, false).timeout
 	
 	GameState.reading = false	# Player can move again
 	_busy = false

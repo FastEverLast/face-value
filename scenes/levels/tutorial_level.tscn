@@ -60,7 +60,7 @@ patrol_offsets = Array[Vector2]([Vector2(-164, 0)])
 position = Vector2(90, 143)
 speakers = [NodePath("../Guards/Guard2"), NodePath("../Guards/Guard"), NodePath("../Guards/Guard"), NodePath("../Guards/Guard2"), NodePath("../Guards/Guard2"), NodePath("../Guards/Guard")]
 audiences = [NodePath("../Guards/Guard"), NodePath("../Player"), NodePath("../Player"), NodePath("../Player"), NodePath("../Player"), NodePath("../Player")]
-lines = Array[String](["Hey, you comin' to the...", "...", "'Sup new guy!", "Are YOU coming to the poker night?", "You are? Great! More money for me!", "Ignore him. See you then!"])
+lines = Array[String](["Hey, you coming to the...", "...", "Sup new guy!", "Are YOU coming to the poker night?", "You are? Great! More money for me!", "Ignore him. See you then!"])
 walk_direction = Vector2(0, -2)
 
 [node name="Gate" parent="." index="8" unique_id=488032558 instance=ExtResource("6_jcy27")]
@@ -97,7 +97,7 @@ position = Vector2(424, 37)
 
 [node name="Note" parent="." index="15" unique_id=332491752 instance=ExtResource("11_d0g56")]
 position = Vector2(24, 312)
-text = "You were framed. GET OUT. These notes are the only thruths you can trust."
+text = "You were framed. GET OUT. These notes are the only truths you can trust."
 
 [node name="Note2" parent="." index="16" unique_id=1007729262 instance=ExtResource("11_d0g56")]
 position = Vector2(312, -104)

@@ -31,15 +31,26 @@ rotation = 1.5707964
 direction = 0
 distance = 145.0
 zoom_out = 0.0
+<<<<<<< HEAD
+hold_time = 46.0
+=======
 hold_time = 42.0
+>>>>>>> 556a0fd10e94f725d5de91cf0aee1e11c2188b55
 
 [node name="ConversationHelper" parent="." index="7" unique_id=459314372 node_paths=PackedStringArray("speakers", "audiences") instance=ExtResource("4_61xx6")]
 position = Vector2(39, -92)
 speakers = [NodePath("../Guard"), NodePath("../Guard"), NodePath("../Guard"), NodePath("../Guard"), NodePath("../Guard"), NodePath("../Guard"), NodePath("../Guard"), NodePath("../Guard"), NodePath("../Guard"), NodePath("../Guard")]
 audiences = [NodePath("../Player"), NodePath("../Player"), NodePath("../Player"), NodePath("../Player"), NodePath("../Player"), NodePath("../Player"), NodePath("../Player"), NodePath("../Player"), NodePath("../Player"), NodePath("../Player")]
+<<<<<<< HEAD
+lines = Array[String](["We have been waiting...", "YOU. Running amock as if you own this place", "Spoiler alert: you do not... I DO", "Do you recognise these people? The cat, the statue, and the guard?", "You don not? awwwww....", "They are the PEOPLE whose FACES, whose IDENTITIES, whose LIVES... YOU stole.", "Shocked dummy? Did you really believe those notes? You made them, FOOL. ", "You could not handle the truth of of what you did. And now, look at the consequences.", "Three... mostly... innocent lives, RUINED!", "You have caused enough damage. Just LEAVE."])
+walk_direction = Vector2(0, -1)
+walk_time = 0.3
+collllector = true
+=======
 lines = Array[String](["We've been waiting...", "YOU. Running amock as if you own this place", "Spoiler alert: you don't... I DO", "Do you recognise these people? The cat, the statue, and the guard?", "You don't? awwwww....", "They are the PEOPLE whose FACES, whose IDENTITIES, whose LIVES... YOU stole.", "Shocked dummy? Did you really believe those notes? You made them, FOOL. ", "You could not handle the truth of of what you did. And now, look at the consequences.", "Three... mostly... innocent lives, RUINED!", "You've caused enough damage. Just LEAVE."])
 walk_direction = Vector2(0, -1)
 walk_time = 0.3
+>>>>>>> 556a0fd10e94f725d5de91cf0aee1e11c2188b55
 
 [node name="Guard" parent="." index="8" unique_id=179134705 instance=ExtResource("5_vmyuh")]
 position = Vector2(39, -267)

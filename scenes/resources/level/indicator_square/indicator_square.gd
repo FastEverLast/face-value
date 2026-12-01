@@ -22,12 +22,15 @@ var _state := {}
 var _done := false
 var _loaded := false	# False during the first frames, so levers restored after dying do not trigger a pan
 var _busy := false		# True while the pan is running
+var _remembered := false
 
 func _ready() -> void:
+	print("TICK READY ", name, " key=", _key(), " saved=", GameState.ticked_squares)	# Debug
 	for lever in levers:
 		_state[lever] = lever.default_state	# Starting state of this lever
 		lever.activated.connect(_on_changed.bind(lever, true))
 		lever.deactivated.connect(_on_changed.bind(lever, false))
+	_remembered = GameState.ticked_squares.has(_key())
 	_refresh(false)	# Set the first picture without the pop effect
 	
 	await get_tree().process_frame
@@ -60,7 +63,14 @@ func _refresh(animate : bool, wrong := false) -> void:
 			else:
 				done = _state.values().any(func(v): return v)
 				
+<<<<<<< HEAD
+	if _remembered and not wrong:
+		done = true	# A saved tick stays green, whatever the levers say
+	if done:
+		_save()
+=======
 	
+>>>>>>> 556a0fd10e94f725d5de91cf0aee1e11c2188b55
 	
 	if animate and pan_to_show and (wrong or done != _done) and not _busy:
 		_done = done
@@ -79,6 +89,8 @@ func _refresh(animate : bool, wrong := false) -> void:
 	
 
 func _set_look(done : bool) -> void:
+	if done:
+		_save()
 	sprite.frame = 1 if done else 2	# 1 = tick, 2 = cross
 	scale = Vector2(1.4, 1.4)	# Little pop
 	create_tween().tween_property(self, "scale", Vector2.ONE, 0.2).set_ease(Tween.EASE_OUT)
@@ -156,3 +168,12 @@ func _show_with_camera(done : bool, wrong := false) -> void:
 	GameState.reading = false	# Player can move again
 	_busy = false
 	_refresh(false)	# Make sure the picture matches the real state
+
+func _key() -> String:
+	return str(owner.scene_file_path if owner else "") + "#" + str(name)	# Level file plus box name
+
+func _save() -> void:
+	print("TICK SAVE ", name, " key=", _key())
+	_remembered = true
+	if not GameState.ticked_squares.has(_key()):
+		GameState.ticked_squares.append(_key())

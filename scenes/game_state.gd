@@ -21,6 +21,7 @@ var used_pans : Array[String] = []
 var dead_enemies : Array[String] = []
 var active_spikes : Array[String] = []
 var flicked_levers : Array[String] = []
+var ticked_squares : Array[String] = []
 
 enum Form { BASE, GUARD, CAT, STATUE }
 

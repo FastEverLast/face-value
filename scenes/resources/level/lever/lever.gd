@@ -35,7 +35,7 @@ func _key() -> String:
 	return get_tree().current_scene.scene_file_path + "#" + str(name)
 
 func _remember(on : bool) -> void:
-	if not remember:
+	if not remember or wrong_lever or reset_lever:	# Trap and reset levers must not be restored as "on"
 		return
 	if on and not GameState.flicked_levers.has(_key()):
 		GameState.flicked_levers.append(_key())

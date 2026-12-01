@@ -1,37 +1,58 @@
 [gd_scene format=3 uid="uid://dij54u3ixb7vq"]
 
 [ext_resource type="Script" uid="uid://co3o6d03q2kvu" path="res://scenes/resources/level/hiding_spot/hiding_spot.gd" id="1_1um11"]
+[ext_resource type="Texture2D" uid="uid://dl8f7jbf6ifbu" path="res://assets/tilesets/tiles/animations/hiding_hole.png" id="2_7y4xl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0hhof"]
+atlas = ExtResource("2_7y4xl")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ptax4"]
+atlas = ExtResource("2_7y4xl")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t04hb"]
+atlas = ExtResource("2_7y4xl")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b3ilq"]
+atlas = ExtResource("2_7y4xl")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eu66n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0hhof")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ptax4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t04hb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b3ilq")
+}],
+"loop": 1,
+"name": &"hide",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eu66n"]
 size = Vector2(16, 16)
-
-[sub_resource type="CanvasTexture" id="CanvasTexture_wrtls"]
-specular_color = Color(0.41960785, 1, 1, 1)
 
 [node name="HidingSpot" type="Area2D" unique_id=45458896]
 collision_layer = 64
 script = ExtResource("1_1um11")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=36013875]
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=322081137]
 z_index = -1
+sprite_frames = SubResource("SpriteFrames_eu66n")
+animation = &"hide"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1570732388]
 shape = SubResource("RectangleShape2D_eu66n")
-
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1851099567]
-z_index = -1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -8.0
-offset_top = -8.0
-offset_right = 8.0
-offset_bottom = 8.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = SubResource("CanvasTexture_wrtls")
 
 [connection signal="body_entered" from="." to="." method="_on_enter"]
 [connection signal="body_exited" from="." to="." method="_on_exit"]

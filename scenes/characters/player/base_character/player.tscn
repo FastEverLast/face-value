@@ -267,10 +267,8 @@ shape = SubResource("RectangleShape2D_eu66n")
 metadata/_tc_offline_added = true
 
 [node name="CatForm" type="AnimatedSprite2D" parent="." unique_id=414651045]
-position = Vector2(0, -7)
-scale = Vector2(0.15, 0.15)
 sprite_frames = ExtResource("26_kkree")
-animation = &"idle_up"
+animation = &"walk_down"
 script = ExtResource("26_5ol72")
 auto_drive = false
 

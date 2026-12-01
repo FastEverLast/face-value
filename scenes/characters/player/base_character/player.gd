@@ -89,8 +89,7 @@ func _on_form_changed(form):
 	
 	set_collision_mask_value(9, form != GameState.Form.CAT)
 	
-	sprite.visible = form != GameState.Form.CAT
-	cat_sprite.visible = form == GameState.Form.CAT
+	_refresh_visibility()
 	
 	match form:
 		GameState.Form.BASE:
@@ -139,6 +138,11 @@ func _physics_process(_delta: float) -> void:
 		else:
 			velocity = Vector2.ZERO
 			_update_animation(Vector2.ZERO)
+
+func _refresh_visibility() -> void:
+	var hidden_in_hole := GameState.hidden_count > 0
+	sprite.visible = GameState.current_form != GameState.Form.CAT and not hidden_in_hole
+	cat_sprite.visible = GameState.current_form == GameState.Form.CAT and not hidden_in_hole
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("form_base"):

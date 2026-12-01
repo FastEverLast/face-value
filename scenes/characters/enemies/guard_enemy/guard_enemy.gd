@@ -54,6 +54,7 @@ const PATROL_COLOR := Color(0.9, 0.95, 1.0, 0.16)
 const SUS_COLOR := Color(1.0, 0.55, 0.0, 0.40)
 const ALERT_COLOR := Color(1.0, 0.1, 0.1, 0.45)
 const CONE_STEPS := 4
+const CAPTAIN_SHEET := preload("res://assets/characters/enemies/capitan_animations.png")
 
 func _ready() -> void:
 	_points = [global_position]	# The array is populated, with the current position as the first stop, and the current pos
@@ -66,7 +67,7 @@ func _ready() -> void:
 	_player = get_tree().get_first_node_in_group("player")
 	
 	if detects_disguise:
-		$Sprite2D.modulate = Color(1.0, 0.85, 0.3)
+		$Sprite2D.change_sheet(CAPTAIN_SHEET)
 	
 	if comedic_timing:
 		start_patrol = false

@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://dwk8hae3oh1ac" path="res://scenes/levels/exit_level/exit_level.tscn" id="9_bmrm0"]
 [ext_resource type="PackedScene" uid="uid://dts0slnh7kwh4" path="res://scenes/resources/level/vent/vent_double.tscn" id="10_77k6j"]
 [ext_resource type="PackedScene" uid="uid://c1brlixexv3at" path="res://scenes/resources/interactables/note/note.tscn" id="11_d0g56"]
+[ext_resource type="PackedScene" uid="uid://btkdt7t7n8qcw" path="res://scenes/resources/interactables/screen_popup/screen_popup_interact.tscn" id="12_gs1om"]
 
 [node name="Tutorial" unique_id=1515612743 instance=ExtResource("1_i4g7q")]
 free_retries = true
@@ -102,6 +103,9 @@ text = "You were framed. GET OUT. These notes are the only thruths you can trust
 position = Vector2(312, -104)
 text = "The faces you wear are costumes. Guard. Cat. Statue. Hollow. Nothing is inside them. Put them on, take them off, leave them anywhere."
 
+[node name="ScreenPopupInteract" parent="." index="17" unique_id=872099408 instance=ExtResource("12_gs1om")]
+position = Vector2(-25, 317)
+
 [connection signal="interacted" from="BigGate" to="Popups/GatePopUp" method="_on_big_gate_interacted"]
 [connection signal="maximise_dist" from="ConversationHelper" to="Guards/Guard" method="_on_conversation_helper_maximise_dist"]
 [connection signal="maximise_dist" from="ConversationHelper" to="Guards/Guard2" method="_on_conversation_helper_maximise_dist"]
@@ -110,3 +114,5 @@ text = "The faces you wear are costumes. Guard. Cat. Statue. Hollow. Nothing is 
 [connection signal="released" from="FloorButton" to="FloorButton" method="_on_released"]
 [connection signal="released" from="FloorButton" to="Popups/GrillPopUp" method="_on_floor_button_released"]
 [connection signal="wall_walked" from="VentDouble" to="Popups/VentPopUp" method="_on_vent_double_wall_walked"]
+[connection signal="body_entered" from="Note" to="ScreenPopupInteract" method="_on_note_tutorial_show"]
+[connection signal="body_exited" from="Note" to="ScreenPopupInteract" method="_on_note_tutorial_hide"]

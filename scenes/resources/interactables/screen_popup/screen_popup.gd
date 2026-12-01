@@ -132,3 +132,19 @@ func _process(_delta: float) -> void:
 			
 	elif _shifted == true:
 		screen_popup.visible = false
+
+func _on_note_tutorial_show(_body) -> void:
+	_top = false
+	_left = false
+	_right = true
+	_shifted = false
+	
+	if not is_inside_tree():
+		return
+			
+	await get_tree().create_timer(wait_time, false).timeout
+	screen_popup.visible = true
+
+func _on_note_tutorial_hide(_body) -> void:
+	_shifted = true
+	screen_popup.visible = false

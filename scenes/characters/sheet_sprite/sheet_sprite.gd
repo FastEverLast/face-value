@@ -11,11 +11,17 @@ class_name SheetSprite
 @export var fps := 8.0	# Animation speed
 @export var auto_drive := true	# True: this script picks idle or walk by itself (guards).
 @export var move_threshold := 5.0	# Speed above which he counts as walking
+@export var fps_per_direction : PackedFloat32Array = []
 
 var _facing := "down"
 var _locked := false	# True when the wash zone makes him walk toward the box
+var _last_pos := Vector2.ZERO
+var  _still_time := 0.0
 
 func _ready() -> void:
+	var parent_node := get_parent()
+	if parent_node is Node2D:
+		_last_pos = parent_node.global_position
 	if sheet != null:
 		_build()
 	if sprite_frames != null and sprite_frames.has_animation("idle_down"):
@@ -27,10 +33,10 @@ func _build() -> void:
 	var row := 0
 	if has_idle_rows:
 		for d in directions:
-			_add_row(frames, "idle_" + d, row, idle_frames)
+			_add_row(frames, "idle_" + d, row, idle_frames, _fps_for(directions.find(d)))
 			row += 1
 	for d in directions:
-		_add_row(frames, "walk_" + d, row, _walk_count(directions.find(d)))
+		_add_row(frames, "walk_" + d, row, _walk_count(directions.find(d)), _fps_for(directions.find(d)))
 		row += 1
 	if not has_idle_rows:
 		for d in directions:	# Idle is the first frame of the walk row
@@ -40,11 +46,11 @@ func _build() -> void:
 	sprite_frames = frames
 	
 
-func _add_row(frames : SpriteFrames, anim : String, row : int, count : int) -> void:
+func _add_row(frames : SpriteFrames, anim : String, row : int, count : int, speed : float) -> void:
 	var columns := floori(float(sheet.get_width()) / frame_size.x)
 	var n := columns if count <= 0 else mini(count, columns)
 	frames.add_animation(anim)
-	frames.set_animation_speed(anim, fps)
+	frames.set_animation_speed(anim, speed)
 	frames.set_animation_loop(anim, true)
 	for i in n:
 		var tex := AtlasTexture.new()
@@ -63,23 +69,44 @@ func walk_toward(dir : Vector2) -> void:	# Called by the wash zone
 	if sprite_frames != null and sprite_frames.has_animation("walk_" + _facing):
 		play("walk_" + _facing)
 
-func _process(_delta : float) -> void:
+func _physics_process(delta : float) -> void:
 	if not auto_drive or _locked or sprite_frames == null:
 		return
 	var body := get_parent()
 	if not (body is CharacterBody2D):
 		return
-	var vel : Vector2 = body.get_real_velocity()
-	var moving := vel.length() > move_threshold
-	if "vision" in body and body.vision != null:	# A guard faces where his cone points
+	var moved : Vector2 = body.global_position - _last_pos
+	_last_pos = body.global_position
+	
+	var is_moving := delta > 0.0 and (moved.length() / delta) > move_threshold
+	if is_moving:
+		_still_time = 0.0
+	else:
+		_still_time += delta
+	var moving := is_moving or _still_time < 0.1
+	
+	if "vision" in body and body.vision != null:
 		_facing = _dir_name(Vector2.from_angle(body.vision.rotation))
 	elif moving:
-		_facing = _dir_name(vel)
+		_facing = _dir_name(moved)
 	var anim := ("walk_" if moving else "idle_") + _facing
 	if animation != anim and sprite_frames.has_animation(anim):
+		play(anim)
+	elif not is_playing():
 		play(anim)
 
 func _walk_count(i : int) -> int:
 	if i >= 0 and i < walk_frames_per_row.size():
 		return walk_frames_per_row[i]
 	return walk_frames
+
+func change_sheet(new_sheet : Texture2D) -> void:
+	sheet = new_sheet
+	_build()
+	if sprite_frames.has_animation("idle_" + _facing):
+		play("idle_" + _facing)
+
+func _fps_for(i : int) -> float:
+	if i >= 0 and i < fps_per_direction.size():
+		return fps_per_direction[i]
+	return fps

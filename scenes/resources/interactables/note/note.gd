@@ -2,18 +2,15 @@ extends Area2D
 
 @export_multiline var text : String = "..."
 @export var memory_reward := 0
-@onready var prompt : Label = $Prompt
 
 var _player_inside = false
 var _rewarded = false
 
 func _on_body_entered(_body):
 	_player_inside = true
-	prompt.visible = true
 
 func _on_body_exited(_body):
 	_player_inside = false
-	prompt.visible = false
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not _player_inside:

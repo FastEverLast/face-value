@@ -3,7 +3,7 @@ extends Control
 @onready var panel : PanelContainer = $PanelContainer
 @onready var label : Label = $PanelContainer/Label
 @onready var textbox : AudioStreamPlayer = $TypeSound
-@export var char_delay := 0.03
+@export var char_delay := 0.043
 var _open := false
 var _typing := false
 var _skip := false
@@ -28,8 +28,9 @@ func show_text(text : String):
 			break
 		label.visible_characters = i + 1	
 		if i % 2 == 0:
-			textbox.stream = load("res://assets/audio/sfx/ui/chatter.wav")
-			textbox.play(0.5)
+			textbox.volume_db = 9
+			textbox.stream = load("res://assets/audio/sfx/ui/ominiouschatter.wav")
+			textbox.play()
 		await get_tree().create_timer(char_delay, false).timeout
 		textbox.stop()
 	if not _open:

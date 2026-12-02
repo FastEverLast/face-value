@@ -20,6 +20,7 @@ var _current_state := false
 func _ready() -> void:	# Make sure the lever has the correct sprite
 	if remember and GameState.flicked_levers.has(_key()):	# This lever was flicked before we died
 		default_state = true
+		_current_state = true
 		activated.emit.call_deferred()	# Tells gates and indicators once everything is loaded
 	
 	if default_state:

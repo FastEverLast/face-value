@@ -63,14 +63,12 @@ func _refresh(animate : bool, wrong := false) -> void:
 			else:
 				done = _state.values().any(func(v): return v)
 				
-<<<<<<< HEAD
+
 	if _remembered and not wrong:
 		done = true	# A saved tick stays green, whatever the levers say
 	if done:
 		_save()
-=======
-	
->>>>>>> 556a0fd10e94f725d5de91cf0aee1e11c2188b55
+
 	
 	if animate and pan_to_show and (wrong or done != _done) and not _busy:
 		_done = done

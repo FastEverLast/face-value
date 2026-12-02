@@ -21,10 +21,8 @@ extends Area2D
 @export var automatic_move_speed := 50.0
 @export var after_wait_time := 0.0
 @export var pan_from := Vector2.ZERO
-<<<<<<< HEAD
 @export var collllector := false
-=======
->>>>>>> 556a0fd10e94f725d5de91cf0aee1e11c2188b55
+
 
 var _playing := false
 var _player : Node2D = null

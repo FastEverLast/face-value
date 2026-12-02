@@ -80,7 +80,6 @@ func reset():
 	used_pans.clear()
 	active_spikes.clear()
 	dead_enemies.clear()
-	flicked_levers.clear()
 	Lore.reset()
 	memory = 5
 	reset_level_state()

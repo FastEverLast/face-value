@@ -598,7 +598,7 @@ position = Vector2(153, 810)
 remember = true
 
 [node name="LeverGold2" parent="." index="50" unique_id=1045948170 instance=ExtResource("25_yw4fb")]
-position = Vector2(-1240, -438)
+position = Vector2(-1237, -438)
 remember = true
 
 [node name="LeverGold3" parent="." index="51" unique_id=2127272830 instance=ExtResource("25_yw4fb")]

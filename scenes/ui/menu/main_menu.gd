@@ -17,6 +17,7 @@ func _ready() -> void:
 func _on_start_game_pressed() -> void:
 	GameState.reset()
 	GameState.ticked_squares.clear()
+	GameState.flicked_levers.clear()
 	GameState.spawn_at_checkpoint = true
 	SceneManager.change_level(GameState.checkpoint_level)
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)

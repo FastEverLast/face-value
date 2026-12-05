@@ -8,9 +8,14 @@ extends Node2D
 @onready var label : Label = $Panel/Text
 @onready var speaking : AudioStreamPlayer = $AudioStreamPlayer
 
+var is_collector := false
+
 func _ready() -> void:
 	panel.visible = false
-	speaking.stream = load("res://assets/audio/sfx/ui/guard_speaking.wav")
+	if is_collector:
+		speaking.stream = load("res://assets/audio/sfx/ui/ominiouschatter.wav")
+	else:
+		speaking.stream = load("res://assets/audio/sfx/ui/guard_speaking.wav")
 	
 func say(text : String) -> void:
 	label.text = text
@@ -37,7 +42,3 @@ func _process(_delta: float) -> void:
 	
 	if cam != null:
 		scale = Vector2.ONE / cam.zoom
-
-
-func _on_guard_collector_taking() -> void:
-	speaking.stream = load("res://assets/audio/sfx/ui/ominiouschatter.wav")

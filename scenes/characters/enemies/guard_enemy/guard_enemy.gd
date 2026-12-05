@@ -33,6 +33,7 @@ enum State { PATROL, SUSPICIOUS, ALERT, TALKING }
 @onready var patrol_right : RayCast2D = $Patrol_Right
 @onready var prev_pos : Vector2
 @onready var sprites := $Sprite2D
+@onready var bubble := $SpeechBubble
 
 var _state: int = State.PATROL
 var _points : Array[Vector2]		# The different places the guard is going to stop at
@@ -59,10 +60,13 @@ const ALERT_COLOR := Color(1.0, 0.1, 0.1, 0.45)
 const CONE_STEPS := 4
 const CAPTAIN_SHEET := preload("res://assets/characters/enemies/capitan_animations.png")
 signal collector_taking
+signal normal_talking
 
 func _ready() -> void:
 	if collector_taking:
-		collector_taking.emit()
+		bubble.is_collector = true
+	else:
+		bubble.is_collector = false
 	if invis:
 		cone_visual.visible = false
 		vision.visible = false

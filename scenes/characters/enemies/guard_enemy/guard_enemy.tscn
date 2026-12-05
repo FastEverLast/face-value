@@ -314,5 +314,6 @@ bus = &"SFX"
 [node name="SpeechBubble" parent="." unique_id=1501063029 instance=ExtResource("6_n5u0i")]
 
 [connection signal="collector_taking" from="." to="SpeechBubble" method="_on_guard_collector_taking"]
+[connection signal="normal_talking" from="." to="SpeechBubble" method="_on_guard_normal_talking"]
 [connection signal="body_entered" from="Vision/Cone" to="." method="_on_cone_body_entered"]
 [connection signal="body_exited" from="Vision/Cone" to="." method="_on_cone_body_exited"]
